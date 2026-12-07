@@ -1,0 +1,13 @@
+{
+  "task": "ARC-C",
+  "kd_type": "token top64",
+  "kd_weight": 1.0,
+  "temperature": 2,
+  "epochs": 5,
+  "learning_rate": 0.0001,
+  "injection_scale": 1,
+  "seed": 42,
+  "initialization": "fresh seeded interface, same as 3-epoch token KD1",
+  "selection": "highest validation accuracy, earliest ties",
+  "test_count": 1172
+}

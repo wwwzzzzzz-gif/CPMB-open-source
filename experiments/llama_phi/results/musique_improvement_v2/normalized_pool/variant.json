@@ -1,0 +1,9 @@
+{
+  "pool_normalization": true,
+  "native_chat": false,
+  "pool_temperature": 0.25,
+  "seed": 42,
+  "extra_epochs": 3,
+  "lr": 2e-05,
+  "kd_weight": 0.1
+}

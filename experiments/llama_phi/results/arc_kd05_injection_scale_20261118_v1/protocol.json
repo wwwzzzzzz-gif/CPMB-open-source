@@ -1,0 +1,16 @@
+{
+  "checkpoint": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1/formal/checkpoints/checkpoint_best.pt",
+  "checkpoint_sha256": "b8fd407ed2d9b84307af5469cabf046017ca5fc4dfe6f975a993476dd6bfe91f",
+  "scales": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "selection_rule": "Highest accuracy on all 299 validation rows. Ties prefer smaller scale, including zero.",
+  "scale_definition": "hidden + scale * (original_updated_hidden - hidden), scale 1 exactly preserves original output",
+  "seed": 42,
+  "max_new_tokens": 8,
+  "decoder": "greedy, original ARC generation settings"
+}

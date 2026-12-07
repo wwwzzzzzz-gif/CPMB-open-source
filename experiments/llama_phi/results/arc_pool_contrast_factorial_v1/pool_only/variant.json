@@ -1,0 +1,8 @@
+{
+  "name": "pool_only",
+  "pool_normalization": true,
+  "pool_temperature": 0.2,
+  "contrastive": false,
+  "contrast_weight": 0.1,
+  "contrast_margin": 0.2
+}

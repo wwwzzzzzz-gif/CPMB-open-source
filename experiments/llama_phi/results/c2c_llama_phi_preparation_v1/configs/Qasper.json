@@ -1,0 +1,57 @@
+{
+  "dataset": "Qasper",
+  "kind": "longqa",
+  "models": {
+    "sender": "/root/autodl-tmp/models/Llama-3.1-8B-Instruct",
+    "receiver": "/root/autodl-tmp/models/Phi-3.5-mini-instruct"
+  },
+  "sender_layers": [
+    12,
+    16,
+    20,
+    24
+  ],
+  "receiver_layers": [
+    10,
+    18,
+    26
+  ],
+  "cpmb_slots": 32,
+  "latent_dim": 256,
+  "target_bf16_payload_bytes": 16384,
+  "cache_pair_sender_bytes": 4096,
+  "planned_max_total_kv_pairs": 4,
+  "fuser_type": "legacy_low_rank",
+  "fuser_rank": 64,
+  "max_sender_input_length": 16384,
+  "max_receiver_input_length": 4096,
+  "evaluation": {
+    "scoring": "generation_max_alias_f1",
+    "max_new_tokens": 64,
+    "seed": 42,
+    "postprocess": "original choice parser forMCQA, whole-output max-alias token F1 forQA; no firstline cleaner"
+  },
+  "training": {
+    "epochs": 3,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "seed": 42,
+    "objective": "answer token CE with EOS",
+    "bf16": false
+  },
+  "transfer_checkpoint_from": null,
+  "receiver_context_mode": "question_only",
+  "profile": "payload_matched",
+  "baseline_identity": "project-internal C2C-style; not official full reproduction",
+  "capacity_matching_claim": false,
+  "training_budget_matching_claim": "3epochs same effective examples, not identical loss or learning-rate schedule",
+  "torch_dtype": "fp16",
+  "normalize_kv": true,
+  "layer_mapping_strategy": "last_aligned",
+  "phi_attention_backend": "sdpa",
+  "native_stops": true
+}

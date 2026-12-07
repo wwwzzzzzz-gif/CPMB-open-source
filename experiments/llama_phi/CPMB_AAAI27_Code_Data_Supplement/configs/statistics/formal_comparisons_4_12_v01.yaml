@@ -1,0 +1,209 @@
+version: statistical_analysis_4_12_v01
+status: partial_blocked_missing_mcqa_cpmb
+paper_version: final table supplied by author on 2026-07-23
+confidence_level: 0.95
+bootstrap_resamples: 20000
+permutation_resamples: 100000
+seed: 20260723
+alpha: 0.05
+result_sets:
+  - result_id: hotpotqa_lb__no_comm
+    table_id: provided_final_main_table
+    dataset: hotpotqa_lb
+    method: no_comm
+    metric: token_f1
+    cleaner: answer_only
+    prediction_path: ${CPMB_OUTPUT_ROOT}/main_table/qwen_llama_v01/hotpotqa_lb/no_comm/predictions.jsonl
+    expected_score: 0.2493279711342678
+    formal: true
+  - result_id: hotpotqa_lb__cpmb
+    table_id: provided_final_main_table
+    dataset: hotpotqa_lb
+    method: cpmb
+    metric: token_f1
+    cleaner: answer_only
+    prediction_path: ${CPMB_OUTPUT_ROOT}/main_table/qwen_llama_v01/qasper_eos_relevant_v02_cross_eval/hotpotqa_lb/predictions.jsonl
+    expected_score: 0.30212453314659193
+    formal: true
+  - result_id: hotpotqa_lb__c2c_kv
+    table_id: harmonized_answer_only_statistical_artifact
+    dataset: hotpotqa_lb
+    method: c2c_kv
+    metric: token_f1
+    cleaner: answer_only
+    prediction_path: artifacts/analysis/statistical_analysis_4_12_v01/harmonized_c2c_aligned_gold/hotpotqa_lb/predictions.answer_only.jsonl
+    expected_score: 0.29173859392241736
+    formal: true
+  - result_id: musique_lb__no_comm
+    table_id: provided_final_main_table
+    dataset: musique_lb
+    method: no_comm
+    metric: token_f1
+    cleaner: answer_only
+    prediction_path: ${CPMB_OUTPUT_ROOT}/main_table/qwen_llama_v01/musique_lb/no_comm/predictions.jsonl
+    expected_score: 0.07123247799099192
+    formal: true
+  - result_id: musique_lb__cpmb
+    table_id: provided_final_main_table
+    dataset: musique_lb
+    method: cpmb
+    metric: token_f1
+    cleaner: answer_only
+    prediction_path: ${CPMB_OUTPUT_ROOT}/main_table/qwen_llama_v01/qasper_eos_relevant_v02_cross_eval/musique_lb/predictions.jsonl
+    expected_score: 0.09948303210003978
+    formal: true
+  - result_id: musique_lb__c2c_kv
+    table_id: harmonized_answer_only_statistical_artifact
+    dataset: musique_lb
+    method: c2c_kv
+    metric: token_f1
+    cleaner: answer_only
+    prediction_path: artifacts/analysis/statistical_analysis_4_12_v01/harmonized_c2c_aligned_gold/musique_lb/predictions.answer_only.jsonl
+    expected_score: 0.10447142195833811
+    formal: true
+  - result_id: qasper__no_comm
+    table_id: provided_final_main_table
+    dataset: qasper
+    method: no_comm
+    metric: token_f1
+    cleaner: answer_only
+    prediction_path: ${CPMB_OUTPUT_ROOT}/main_table/qwen_llama_v01/qasper/no_comm/predictions.jsonl
+    expected_score: 0.08309652554747801
+    formal: true
+  - result_id: qasper__cpmb
+    table_id: provided_final_main_table
+    dataset: qasper
+    method: cpmb
+    metric: token_f1
+    cleaner: answer_only
+    prediction_path: ${CPMB_OUTPUT_ROOT}/main_table/qwen_llama_v01/qasper_eos_relevant_v02_cross_eval/qasper/predictions.jsonl
+    expected_score: 0.16969444634813866
+    formal: true
+  - result_id: qasper__c2c_kv
+    table_id: harmonized_answer_only_statistical_artifact
+    dataset: qasper
+    method: c2c_kv
+    metric: token_f1
+    cleaner: answer_only
+    prediction_path: artifacts/analysis/statistical_analysis_4_12_v01/harmonized_c2c_aligned_gold/qasper/predictions.answer_only.jsonl
+    expected_score: 0.11590923385007208
+    formal: true
+  - result_id: 2wiki__no_comm
+    table_id: provided_final_main_table
+    dataset: 2wiki
+    method: no_comm
+    metric: token_f1
+    cleaner: answer_only
+    prediction_path: ${CPMB_OUTPUT_ROOT}/main_table/qwen_llama_v01/2wiki/no_comm/predictions.jsonl
+    expected_score: 0.20984360670872212
+    formal: true
+  - result_id: 2wiki__cpmb
+    table_id: provided_final_main_table
+    dataset: 2wiki
+    method: cpmb
+    metric: token_f1
+    cleaner: answer_only
+    prediction_path: ${CPMB_OUTPUT_ROOT}/main_table/qwen_llama_v01/qasper_eos_relevant_v02_cross_eval/2wiki/predictions.jsonl
+    expected_score: 0.2695213412826687
+    formal: true
+  - result_id: 2wiki__c2c_kv
+    table_id: harmonized_answer_only_statistical_artifact
+    dataset: 2wiki
+    method: c2c_kv
+    metric: token_f1
+    cleaner: answer_only
+    prediction_path: artifacts/analysis/statistical_analysis_4_12_v01/harmonized_c2c_aligned_gold/2wiki/predictions.answer_only.jsonl
+    expected_score: 0.26110297755407136
+    formal: true
+comparisons:
+  - comparison_id: hotpotqa_lb__cpmb_vs_no_comm
+    table_id: provided_final_main_table
+    dataset: hotpotqa_lb
+    result_a: hotpotqa_lb__cpmb
+    result_b: hotpotqa_lb__no_comm
+    method_a: cpmb
+    method_b: no_comm
+    correction_family: cpmb_vs_no_comm
+    declared_family_size: 7
+    formal: true
+  - comparison_id: musique_lb__cpmb_vs_no_comm
+    table_id: provided_final_main_table
+    dataset: musique_lb
+    result_a: musique_lb__cpmb
+    result_b: musique_lb__no_comm
+    method_a: cpmb
+    method_b: no_comm
+    correction_family: cpmb_vs_no_comm
+    declared_family_size: 7
+    formal: true
+  - comparison_id: qasper__cpmb_vs_no_comm
+    table_id: provided_final_main_table
+    dataset: qasper
+    result_a: qasper__cpmb
+    result_b: qasper__no_comm
+    method_a: cpmb
+    method_b: no_comm
+    correction_family: cpmb_vs_no_comm
+    declared_family_size: 7
+    formal: true
+  - comparison_id: 2wiki__cpmb_vs_no_comm
+    table_id: provided_final_main_table
+    dataset: 2wiki
+    result_a: 2wiki__cpmb
+    result_b: 2wiki__no_comm
+    method_a: cpmb
+    method_b: no_comm
+    correction_family: cpmb_vs_no_comm
+    declared_family_size: 7
+    formal: true
+  - comparison_id: hotpotqa_lb__cpmb_vs_c2c_kv
+    table_id: harmonized_answer_only_statistical_artifact
+    dataset: hotpotqa_lb
+    result_a: hotpotqa_lb__cpmb
+    result_b: hotpotqa_lb__c2c_kv
+    method_a: cpmb
+    method_b: c2c_kv
+    correction_family: cpmb_vs_c2c_kv
+    declared_family_size: 7
+    formal: true
+  - comparison_id: musique_lb__cpmb_vs_c2c_kv
+    table_id: harmonized_answer_only_statistical_artifact
+    dataset: musique_lb
+    result_a: musique_lb__cpmb
+    result_b: musique_lb__c2c_kv
+    method_a: cpmb
+    method_b: c2c_kv
+    correction_family: cpmb_vs_c2c_kv
+    declared_family_size: 7
+    formal: true
+  - comparison_id: qasper__cpmb_vs_c2c_kv
+    table_id: harmonized_answer_only_statistical_artifact
+    dataset: qasper
+    result_a: qasper__cpmb
+    result_b: qasper__c2c_kv
+    method_a: cpmb
+    method_b: c2c_kv
+    correction_family: cpmb_vs_c2c_kv
+    declared_family_size: 7
+    formal: true
+  - comparison_id: 2wiki__cpmb_vs_c2c_kv
+    table_id: harmonized_answer_only_statistical_artifact
+    dataset: 2wiki
+    result_a: 2wiki__cpmb
+    result_b: 2wiki__c2c_kv
+    method_a: cpmb
+    method_b: c2c_kv
+    correction_family: cpmb_vs_c2c_kv
+    declared_family_size: 7
+    formal: true
+comparison_families:
+  cpmb_vs_no_comm:
+    declared_size: 7
+    available: 4
+  cpmb_vs_c2c_kv:
+    declared_size: 7
+    available: 4
+blockers:
+  - MCQA CPMB sample-level predictions and checkpoints are missing for all three datasets.
+  - Recovered MCQA No-Comm evaluations do not reproduce the supplied main-table scores.
+  - Long-QA harmonized C2C scores differ from the supplied c2c_like main-table scores.

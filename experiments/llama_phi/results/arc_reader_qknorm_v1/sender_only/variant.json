@@ -1,0 +1,7 @@
+{
+  "name": "sender_only",
+  "pool_normalization": true,
+  "pool_temperature": 0.2,
+  "reader_normalization": false,
+  "token_preserving": false
+}

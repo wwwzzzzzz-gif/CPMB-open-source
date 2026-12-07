@@ -1,0 +1,9 @@
+# Phase 1: minimal CPMB stack for the data pipeline.
+# Keep this small for now; add tokenizer / training extras only when needed.
+PyYAML>=6.0
+datasets>=2.19.0
+huggingface_hub>=0.24.0
+pyarrow>=15.0.0
+torch>=2.2.0
+transformers>=4.44.0
+matplotlib>=3.8.0

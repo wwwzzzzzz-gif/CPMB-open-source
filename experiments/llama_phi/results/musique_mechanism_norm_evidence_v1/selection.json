@@ -1,0 +1,55 @@
+{
+  "normalization": {
+    "ranking": [
+      {
+        "name": "long_baseline",
+        "validation_f1": 0.16188315157065156
+      },
+      {
+        "name": "sender_norm",
+        "validation_f1": 0.16232958014208015,
+        "best_step": 1600
+      },
+      {
+        "name": "reader_norm",
+        "validation_f1": 0.16188315157065156,
+        "best_step": 1600
+      },
+      {
+        "name": "both_norm",
+        "validation_f1": 0.16188315157065156,
+        "best_step": 1600
+      }
+    ],
+    "selected": {
+      "name": "sender_norm",
+      "validation_f1": 0.16232958014208015,
+      "best_step": 1600
+    },
+    "rule": "full240 alias-aware validation F1; ties retain earlier baseline; test not inspected"
+  },
+  "evidence": {
+    "ranker_sha256": "2601687a6a145f7d9eb0d80ffb6c57efcb29768e94c92ddb9e700035a82c0890",
+    "validation": {
+      "evidence4": {
+        "count": 240,
+        "f1": 0.15979140072890072,
+        "em": 0.05416666666666667,
+        "scored_path": "/root/autodl-tmp/CPMB_phi/results/musique_mechanism_norm_evidence_v1/evidence4/initial/scored.jsonl"
+      },
+      "evidence8": {
+        "count": 240,
+        "f1": 0.1579275701150701,
+        "em": 0.05416666666666667,
+        "scored_path": "/root/autodl-tmp/CPMB_phi/results/musique_mechanism_norm_evidence_v1/evidence8/initial/scored.jsonl"
+      }
+    },
+    "selected": "evidence4",
+    "rule": "higher initial interface validation F1, ties retain top4; no test-based selection",
+    "selected_checkpoint": "/root/autodl-tmp/CPMB_phi/results/musique_mechanism_norm_evidence_v1/evidence4/formal/checkpoints/checkpoint_best.pt",
+    "selected_validation_f1": 0.16188315157065156,
+    "trained_best_validation_f1": 0.16188315157065156,
+    "trained_best_step": 1600
+  },
+  "recorded_before_test_unix": 1795109969.5961845
+}

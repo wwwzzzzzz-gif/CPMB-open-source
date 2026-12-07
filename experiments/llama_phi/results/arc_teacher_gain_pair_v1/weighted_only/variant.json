@@ -1,0 +1,9 @@
+{
+  "name": "weighted_only",
+  "pair_weight": 0.0,
+  "helpful_loss_weight": 2,
+  "disable_kd_when_teacher_wrong": true,
+  "pair_temperature": 2,
+  "pair_temperature_squared_scaling": true,
+  "initialization": "fresh seed42 matching original KD0.5, no warm start"
+}

@@ -1,0 +1,28 @@
+{
+  "dataset": "ARC-C",
+  "sender": "Llama-3.1-8B-Instruct",
+  "receiver": "Phi-3.5-mini-instruct",
+  "kd_type": "original token top64 vocabulary distillation",
+  "kd_weight": 2.0,
+  "kd_temperature": 2.0,
+  "ce_weight": 1.0,
+  "injection_scale": 1.0,
+  "epochs": 3,
+  "learning_rate": 0.0001,
+  "seed": 42,
+  "packet": [
+    64,
+    256
+  ],
+  "training_count": 1119,
+  "validation_count": 299,
+  "test_count": 1172,
+  "selection": "best validation accuracy, earliest tie",
+  "initialization": "fresh seeded interface, not resumed",
+  "reference_experiment": "/root/autodl-tmp/CPMB_phi/results/arc_token_kd1_3epochs_v1",
+  "test_data_sha256": "084f77f1b8a4d158dfe5c616aea43b4568d5c09d4d59812b7553300a30bb496a",
+  "reused_caches": [
+    "/root/autodl-tmp/CPMB_phi/results/arc_challenge_3epochs_v1/cache",
+    "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd_3epochs_v1/teacher_cache"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "model_pair": "Llama-3.1-8B-Instruct -> Phi-3.5-mini-instruct",
+  "source_run": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1",
+  "kd_type": "KL over each sample's 3-5 actual candidate-label continuation scores",
+  "kd_weight": 0.5,
+  "temperature": 2,
+  "ce": "unchanged gold-answer plus EOS token CE",
+  "injection_scale": {
+    "training": 1,
+    "validation": 1,
+    "test": 1
+  },
+  "epochs": 3,
+  "seed": 42,
+  "teacher": "frozen Full-Text Phi, training split only",
+  "selection": "best validation accuracy with earliest tie",
+  "eval": "unchanged greedy generation and option-label parse",
+  "source_code_sha256": "437a8cbefe179ef7fad08eb94466f3e0901b1687cef3e6c3c053137b95150479"
+}

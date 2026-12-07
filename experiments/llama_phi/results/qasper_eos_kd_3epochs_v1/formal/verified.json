@@ -1,0 +1,11 @@
+{
+  "stage": "formal",
+  "final_step": 7770,
+  "eos_supervised_rows": 7770,
+  "best_checkpoint_step": 7770,
+  "best_validation_f1": 0.17453411026256635,
+  "test_count": 1451,
+  "f1": 0.17431385135765173,
+  "firstline_f1": 0.17379804945359376,
+  "mean_words": 4.1592005513439005
+}

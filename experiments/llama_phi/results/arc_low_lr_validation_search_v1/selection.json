@@ -1,0 +1,101 @@
+{
+  "selected": {
+    "source": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1",
+    "checkpoint": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1/formal/checkpoints/checkpoint_best.pt",
+    "checkpoint_sha256": "b8fd407ed2d9b84307af5469cabf046017ca5fc4dfe6f975a993476dd6bfe91f",
+    "scale": 0.5,
+    "correct": 262,
+    "count": 299,
+    "accuracy": 0.8762541806020067,
+    "fixed_vs_no_comm": 5,
+    "harmed_vs_no_comm": 1
+  },
+  "rule": "highest validation accuracy, ties smaller injection then first listed",
+  "results": [
+    {
+      "source": "no_comm",
+      "scale": 0.0,
+      "correct": 258,
+      "count": 299,
+      "accuracy": 0.862876254180602
+    },
+    {
+      "source": "/root/autodl-tmp/CPMB_phi/results/arc_low_lr_validation_search_v1/lr3e5",
+      "checkpoint": "/root/autodl-tmp/CPMB_phi/results/arc_low_lr_validation_search_v1/lr3e5/formal/checkpoints/checkpoint_best.pt",
+      "checkpoint_sha256": "152a71359b5266e49f8f0a2952bbb56eaa9e44d7a2ebf42549d4e1e916864a25",
+      "scale": 0.25,
+      "correct": 259,
+      "count": 299,
+      "accuracy": 0.8662207357859532,
+      "fixed_vs_no_comm": 1,
+      "harmed_vs_no_comm": 0
+    },
+    {
+      "source": "/root/autodl-tmp/CPMB_phi/results/arc_low_lr_validation_search_v1/lr3e5",
+      "checkpoint": "/root/autodl-tmp/CPMB_phi/results/arc_low_lr_validation_search_v1/lr3e5/formal/checkpoints/checkpoint_best.pt",
+      "checkpoint_sha256": "152a71359b5266e49f8f0a2952bbb56eaa9e44d7a2ebf42549d4e1e916864a25",
+      "scale": 0.5,
+      "correct": 258,
+      "count": 299,
+      "accuracy": 0.862876254180602,
+      "fixed_vs_no_comm": 1,
+      "harmed_vs_no_comm": 1
+    },
+    {
+      "source": "/root/autodl-tmp/CPMB_phi/results/arc_low_lr_validation_search_v1/lr3e5",
+      "checkpoint": "/root/autodl-tmp/CPMB_phi/results/arc_low_lr_validation_search_v1/lr3e5/formal/checkpoints/checkpoint_best.pt",
+      "checkpoint_sha256": "152a71359b5266e49f8f0a2952bbb56eaa9e44d7a2ebf42549d4e1e916864a25",
+      "scale": 1.0,
+      "correct": 259,
+      "count": 299,
+      "accuracy": 0.8662207357859532,
+      "fixed_vs_no_comm": 2,
+      "harmed_vs_no_comm": 1
+    },
+    {
+      "source": "/root/autodl-tmp/CPMB_phi/results/arc_low_lr_validation_search_v1/lr5e5",
+      "checkpoint": "/root/autodl-tmp/CPMB_phi/results/arc_low_lr_validation_search_v1/lr5e5/formal/checkpoints/checkpoint_best.pt",
+      "checkpoint_sha256": "4c8251a9c977d3827d17a67c58c9562245de533f3dad20bf1d71b3ab2633f0b5",
+      "scale": 0.25,
+      "correct": 259,
+      "count": 299,
+      "accuracy": 0.8662207357859532,
+      "fixed_vs_no_comm": 1,
+      "harmed_vs_no_comm": 0
+    },
+    {
+      "source": "/root/autodl-tmp/CPMB_phi/results/arc_low_lr_validation_search_v1/lr5e5",
+      "checkpoint": "/root/autodl-tmp/CPMB_phi/results/arc_low_lr_validation_search_v1/lr5e5/formal/checkpoints/checkpoint_best.pt",
+      "checkpoint_sha256": "4c8251a9c977d3827d17a67c58c9562245de533f3dad20bf1d71b3ab2633f0b5",
+      "scale": 0.5,
+      "correct": 259,
+      "count": 299,
+      "accuracy": 0.8662207357859532,
+      "fixed_vs_no_comm": 2,
+      "harmed_vs_no_comm": 1
+    },
+    {
+      "source": "/root/autodl-tmp/CPMB_phi/results/arc_low_lr_validation_search_v1/lr5e5",
+      "checkpoint": "/root/autodl-tmp/CPMB_phi/results/arc_low_lr_validation_search_v1/lr5e5/formal/checkpoints/checkpoint_best.pt",
+      "checkpoint_sha256": "4c8251a9c977d3827d17a67c58c9562245de533f3dad20bf1d71b3ab2633f0b5",
+      "scale": 1.0,
+      "correct": 260,
+      "count": 299,
+      "accuracy": 0.8695652173913043,
+      "fixed_vs_no_comm": 3,
+      "harmed_vs_no_comm": 1
+    },
+    {
+      "source": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1",
+      "checkpoint": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1/formal/checkpoints/checkpoint_best.pt",
+      "checkpoint_sha256": "b8fd407ed2d9b84307af5469cabf046017ca5fc4dfe6f975a993476dd6bfe91f",
+      "scale": 0.5,
+      "correct": 262,
+      "count": 299,
+      "accuracy": 0.8762541806020067,
+      "fixed_vs_no_comm": 5,
+      "harmed_vs_no_comm": 1
+    }
+  ],
+  "selection_completed_unix": 1794992609.0543466
+}

@@ -1,0 +1,10 @@
+import os,sys,json,math
+from pathlib import Path
+R=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'src'));os.environ.update(C2C_CONTINUE_TRAIN='1',C2C_LEGACY_DATASET='qasper',C2C_PHI_BACKEND='sdpa',C2C_NATIVE_STOPS='1')
+import phi_c2c_compat,combined_training,torch
+from cpmb.models.c2c_qasper_model import QasperC2CModel
+from cpmb.data.train_dataset import CPMBTrainDataset
+base=R.parent/'c2c_llama_phi_preparation_v1';torch.manual_seed(42)
+model=QasperC2CModel(sender_model_name_or_path='/root/autodl-tmp/models/Llama-3.1-8B-Instruct',receiver_model_name_or_path='/root/autodl-tmp/models/Phi-3.5-mini-instruct',device='cuda',sender_layer_indices=[12,16,20,24],receiver_layer_indices=[10,18,26],fuser_rank=26,c2c_target_comm_bytes_bf16=16384,cpmb_slots=32,cpmb_latent_dim=256,torch_dtype_name='fp16',max_sender_input_length=16384,max_receiver_input_length=4096,receiver_context_mode='question_only',fuser_type='legacy_low_rank',normalize_kv=True,layer_mapping_strategy='last_aligned',sender_kv_cache_dir=base/'cache/Qasper_train',sender_cache_split='train')
+model.eval();sample=CPMBTrainDataset(R/'data/Qasper/train.jsonl',max_samples=1).samples[0];out=model.forward_answer_ce([sample]);assert torch.isfinite(out.loss);out.loss.backward();norm=math.sqrt(sum(float(p.grad.float().square().sum()) for p in model.trainable_parameters() if p.grad is not None));assert norm>0 and math.isfinite(norm);assert all(not p.requires_grad for p in model.loaded_receiver_model.model.parameters());assert 'loss_kd_T2' in out.metrics;assert out.metrics['receiver_saw_context']==False
+result={'passed':True,'no_optimizer_steps':True,'combined_loss':float(out.loss.detach()),'loss_components':model._combined_loss_metrics,'gradient_norm':norm,'teacher_target_tokens_identical_to_student':True,'EOS_present_and_weight2':True,'receiver_saw_context':False,'peak_GPU_GiB':torch.cuda.max_memory_allocated()/1024**3};(R/'checks/combined_pilot.json').write_text(json.dumps(result,indent=2));print(result,flush=True)

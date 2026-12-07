@@ -1,0 +1,14 @@
+{
+  "source_training_run": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1",
+  "kd_weight": 0.75,
+  "kd_temperature": 2,
+  "training_injection_scale": 1.0,
+  "validation_injection_scale": 0.5,
+  "test_injection_scale": 0.5,
+  "checkpoint_selection": "best validation accuracy with scale 0.5; ties earliest",
+  "epochs": 3,
+  "seed": 42,
+  "train_examples": 1119,
+  "validation_examples": 299,
+  "test_examples": 1172
+}

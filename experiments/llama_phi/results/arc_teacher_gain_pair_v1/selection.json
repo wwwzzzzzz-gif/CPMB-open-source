@@ -1,0 +1,42 @@
+{
+  "selected_paired_arm": {
+    "name": "pair01",
+    "validation_accuracy": 0.8695652173913043,
+    "best_step": 800,
+    "best_epoch": 1
+  },
+  "all_validation_results": [
+    {
+      "name": "baseline",
+      "validation_accuracy": 0.8762541806020067,
+      "best_step": 2238,
+      "best_epoch": 2
+    },
+    {
+      "name": "weighted_only",
+      "validation_accuracy": 0.8695652173913043,
+      "best_step": 800,
+      "best_epoch": 1
+    },
+    {
+      "name": "pair01",
+      "validation_accuracy": 0.8695652173913043,
+      "best_step": 800,
+      "best_epoch": 1
+    },
+    {
+      "name": "pair03",
+      "validation_accuracy": 0.8695652173913043,
+      "best_step": 800,
+      "best_epoch": 1
+    }
+  ],
+  "recommended_by_validation": {
+    "name": "baseline",
+    "validation_accuracy": 0.8762541806020067,
+    "best_step": 2238,
+    "best_epoch": 2
+  },
+  "rule": "paired weight selected only by full299 validation accuracy; ties prefer0.1; overall ties retain baseline; predeclared test both weighted-only control and selected paired arm",
+  "selection_unix": 1795079474.0857778
+}

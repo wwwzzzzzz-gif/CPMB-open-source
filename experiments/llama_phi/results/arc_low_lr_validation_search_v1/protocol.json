@@ -1,0 +1,30 @@
+{
+  "question": "Can lower learning rate and conservative injection improve ARC-C accuracy?",
+  "new_learning_rates": [
+    3e-05,
+    5e-05
+  ],
+  "kd_type": "token top64",
+  "kd_weight": 0.5,
+  "temperature": 2,
+  "epochs": 3,
+  "seed": 42,
+  "training_injection": 1,
+  "validation_scales": [
+    0.25,
+    0.5,
+    1
+  ],
+  "reference": "existing KD0.5 LR1e-4 at scale0.5",
+  "selection": "highest validation accuracy then smaller injection then listed order; baseline scale0 included",
+  "test": "only selected candidate evaluated after validation selection",
+  "scope": "exploratory single-seed tuning; historical test results already observed",
+  "unchanged": [
+    "data",
+    "packet",
+    "frozen backbones",
+    "CE",
+    "decoding",
+    "metric"
+  ]
+}

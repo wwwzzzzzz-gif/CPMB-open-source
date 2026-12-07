@@ -1,0 +1,42 @@
+{
+  "created": "2026-11-19 11:24:17 CST",
+  "source_run": "/root/autodl-tmp/CPMB_phi/results/arc_token_kd2_3epochs_v1",
+  "changed_training_parameters": {
+    "kd_weight": [
+      2,
+      4
+    ],
+    "kd_lambda_start": [
+      2,
+      4
+    ],
+    "kd_lambda_end": [
+      2,
+      4
+    ]
+  },
+  "unchanged": {
+    "seed": 42,
+    "epochs": 3,
+    "learning_rate": 0.0001,
+    "temperature": 2,
+    "packet": [
+      64,
+      256
+    ],
+    "train_count": 1119,
+    "validation_count": 299,
+    "test_count": 1172,
+    "inference_injection_scale": 1,
+    "distillation": "token top-k logits, not option-probability KD",
+    "initialization": "same seed and fresh interface initialization; no warm start or optimizer resume"
+  },
+  "code_sha256": {
+    "run.sh": "4a570f97b098a9d3e95b364d403822982e5f994258f44d9810faee83c8dd13ec",
+    "train_arc.py": "86b885eaf4daf9ffc11a445b88da7d5b11f46555ea1058d72ff58505a3bae3d8",
+    "eval_arc.py": "9bb1e698dabc0fa72b04971a90857c9b0040cfb2bb76c2fe1738bf900c59768b",
+    "wrapper.py": "3b052ad7f850ae9a6a84cb4bf65fa9177b893c0a84d32d936531bc929ea5095f",
+    "verify.py": "69a4293f50f1dd9acd9659e4983ce451455513dc98b496890a21a0eb9bcc1236",
+    "compare.py": "1bfa1461ac9f5ee8744adfbfb27862580802f013fcf3984eaf1a669e4d189796"
+  }
+}

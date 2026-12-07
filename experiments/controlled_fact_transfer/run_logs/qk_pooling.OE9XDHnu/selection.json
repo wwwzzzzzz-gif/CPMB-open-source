@@ -1,0 +1,4 @@
+{
+  "scale": 64,
+  "criterion": "max validation mean signed target margin, ties net follow then smaller scale"
+}

@@ -1,0 +1,48 @@
+{
+  "selected": {
+    "name": "sender_only",
+    "validation_accuracy": 0.8795986622073578,
+    "correct": 263,
+    "best_step": 2000,
+    "best_epoch": 2
+  },
+  "validation": [
+    {
+      "name": "baseline",
+      "validation_accuracy": 0.8762541806020067,
+      "correct": 262,
+      "best_step": 2238,
+      "best_epoch": 2
+    },
+    {
+      "name": "sender_only",
+      "validation_accuracy": 0.8795986622073578,
+      "correct": 263,
+      "best_step": 2000,
+      "best_epoch": 2
+    },
+    {
+      "name": "reader_only",
+      "validation_accuracy": 0.8762541806020067,
+      "correct": 262,
+      "best_step": 2238,
+      "best_epoch": 2
+    },
+    {
+      "name": "sender_reader",
+      "validation_accuracy": 0.8729096989966555,
+      "correct": 261,
+      "best_step": 2000,
+      "best_epoch": 2
+    },
+    {
+      "name": "token_reader",
+      "validation_accuracy": 0.8729096989966555,
+      "correct": 261,
+      "best_step": 1200,
+      "best_epoch": 2
+    }
+  ],
+  "rule": "highest full299 validation accuracy; tie order baseline, sender-only, reader-only, sender-reader, token-reader; all new arms are predeclared test comparisons",
+  "selection_unix": 1795084569.1125727
+}

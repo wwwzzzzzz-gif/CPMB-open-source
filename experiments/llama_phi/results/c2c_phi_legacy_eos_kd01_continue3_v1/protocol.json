@@ -1,0 +1,12 @@
+{
+  "initial_checkpoint": "/root/autodl-tmp/CPMB_phi/results/c2c_llama_phi_qasper_rank26_1epoch_transfer_v1/checkpoint/checkpoint_final.pt",
+  "additional_epochs": 3,
+  "learning_rate": 2e-05,
+  "student_prompt": "original raw Question/Answer for Qasper; per-task legacy receiver templates in transfer",
+  "teacher": "frozen same Phi, Full-Text native chat, teacher forcing identical target token IDs including EOS",
+  "loss": "EOS-weighted CE (EOS weight2) +0.1 KL at T2",
+  "trainable": "existing rank26 fusion only",
+  "sender_cache_reused": true,
+  "stopping": "existing native Phi EOS list; no new posthoc stop rule",
+  "selection": "200 Qasper validation whole-output F1, independent of target tests"
+}

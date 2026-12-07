@@ -1,0 +1,18 @@
+{
+  "created": "2026-11-20 10:04:21 CST",
+  "plans": {
+    "continuation": {
+      "checkpoint": "/root/autodl-tmp/CPMB_phi/results/musique_intermediate_supervision_v1/continuation/formal/checkpoints/checkpoint_best.pt",
+      "best_validation_f1": 0.15528120332396647,
+      "step": 1600,
+      "status": "predeclared fixed secondary evaluation before new candidate test scores; primary original-checkpoint fallback unchanged"
+    },
+    "intermediate": {
+      "checkpoint": "/root/autodl-tmp/CPMB_phi/results/musique_intermediate_supervision_v1/intermediate/formal/checkpoints/checkpoint_best.pt",
+      "best_validation_f1": 0.15826001544751545,
+      "step": 4800,
+      "status": "predeclared fixed secondary evaluation before new candidate test scores; primary original-checkpoint fallback unchanged"
+    }
+  },
+  "selection_unchanged": true
+}

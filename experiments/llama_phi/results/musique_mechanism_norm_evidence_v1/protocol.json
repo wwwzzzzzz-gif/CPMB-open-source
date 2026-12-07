@@ -1,0 +1,30 @@
+{
+  "created": "2026-11-19 22:31:02 CST",
+  "model_pair": "Llama-3.1-8B-Instruct -> Phi-3.5-mini-instruct",
+  "packet": [
+    32,
+    256
+  ],
+  "experiment1": "240 long validation examples; fixed long-trained original checkpoint; deterministic deranged validation packet donors; trace K/V, attention output, gate-scaled delta and realized addition using actual BF16 packet and full hidden local controls; correct/wrong generation F1 as diagnostic only.",
+  "experiment2": {
+    "arms": [
+      "sender_norm",
+      "reader_norm",
+      "both_norm"
+    ],
+    "baseline": "/root/autodl-tmp/CPMB_phi/results/musique_length_matched_v1/formal/checkpoints/checkpoint_best.pt",
+    "initial": "/root/autodl-tmp/CPMB_phi/results/musique_task_adaptation_v1/formal/checkpoints/checkpoint_best.pt",
+    "training": "same1600 long train,240 long validation,3epochs,seed42,lr2e-5,CE1+KD0.1,T2,gradaccum8; same frozen upstream selected inputs as baseline; learned receiver cosine scale initializedsqrt(head_dim), clamped1..100; sender cosine temperature0.2. New scales initialized only when absent; all original weights strictly retained.",
+    "selection": "highest alias-aware validation F1 across matched original baseline and three arms; ties keep baseline. Every new arm predeclared secondary test comparison; no test-based tuning."
+  },
+  "experiment3": {
+    "ranker": "Train paragraph relevance classifier using official training support annotations only; inputs are question and paragraph text/lexical bridge features. No decomposition answers, gold final answer, support indicators or test annotations used as inference features.",
+    "ranker_selection": "support recall@4 on independent validation for classifier checkpoint; compare top4 vs top8 evidence paragraphs on validation answerF1 at fixed original parent interface, select before3epoch interface adaptation.",
+    "encoder": "original unnormalized CPMB to isolate supervised evidence selection; same32x256,192selected,288candidates; half final slots reserved across predicted evidence paragraphs, rest redundancy-aware score fill; no gold labels at test",
+    "initial": "/root/autodl-tmp/CPMB_phi/results/musique_task_adaptation_v1/formal/checkpoints/checkpoint_best.pt",
+    "training": "1600 train,240 validation,3epochs,seed42,lr2e-5,KD0.1; recompute immutable selected inputs into new evidence-only cache; reuse teacher logits because text and labels unchanged."
+  },
+  "metric": "unchanged max tokenF1/EM over accepted aliases; test200; 10000 paired bootstrap connected component groups seed4203",
+  "scope": "Exploratory task-adapted MuSiQue, single seed, synthetic long training/validation and previously inspected200LongBench test; not Qasper-only transfer; tensor sensitivity not semantic proof.",
+  "resource": "Preserve original ARC-C job and all artifacts. New runs sequential; guard freeGPU memory and disk. Reuse original selected inputs only when upstream selection unchanged."
+}

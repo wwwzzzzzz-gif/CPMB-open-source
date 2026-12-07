@@ -1,0 +1,12 @@
+{
+  "stage": "formal",
+  "train_count": 2000,
+  "epochs": 5,
+  "final_step": 10000,
+  "best_step": 4000,
+  "best_validation_f1": 0.3062515632515633,
+  "initialized_from": "/root/autodl-tmp/CPMB_phi/results/hotpotqa_task_adaptation_kd03_5epochs_v1/initial_checkpoint.pt",
+  "test_count": 200,
+  "f1": 0.24161943171207878,
+  "exact_match": 0.165
+}

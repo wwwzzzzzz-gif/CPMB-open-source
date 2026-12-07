@@ -1,0 +1,10 @@
+{
+  "python_files_validated": 1723,
+  "json_files_validated": 313,
+  "yaml_files_validated": 17,
+  "bash_scripts_checked": 384,
+  "bash_errors": [],
+  "qa_metric_assertions_passed": 4,
+  "credential_scan": "No matches for common credential patterns",
+  "model_training": "Not executed: model weights, datasets and GPU runtime are external"
+}

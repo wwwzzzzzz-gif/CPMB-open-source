@@ -1,0 +1,7 @@
+{
+  "name": "baseline",
+  "pool_normalization": false,
+  "pool_temperature": 0.2,
+  "reader_normalization": false,
+  "token_preserving": false
+}

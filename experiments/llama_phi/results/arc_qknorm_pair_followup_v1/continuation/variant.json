@@ -1,0 +1,16 @@
+{
+  "name": "sender_reader_continuation",
+  "pool_normalization": true,
+  "pool_temperature": 0.2,
+  "reader_normalization": true,
+  "token_preserving": false,
+  "reader_scale_init": "sqrt(head_dim)",
+  "reader_scale_learned": true,
+  "reader_scale_bounds": [
+    1,
+    100
+  ],
+  "l2_eps": 1e-06,
+  "initialization": "warm start original dual-normalized best checkpoint; fresh optimizer",
+  "training": "CE+0.5tokenKD; paired arm only adds teacher-effect loss"
+}

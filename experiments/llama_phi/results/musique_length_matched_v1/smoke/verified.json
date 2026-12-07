@@ -1,0 +1,13 @@
+{
+  "stage": "smoke",
+  "train_count": 16,
+  "epochs": 1,
+  "final_step": 16,
+  "best_step": 16,
+  "best_validation_f1": 0.225,
+  "initialized_from": "/root/autodl-tmp/CPMB_phi/results/musique_length_matched_v1/initial_checkpoint.pt",
+  "test_count": 4,
+  "f1": 0.225,
+  "exact_match": 0.0,
+  "scoring": "max over accepted answers"
+}

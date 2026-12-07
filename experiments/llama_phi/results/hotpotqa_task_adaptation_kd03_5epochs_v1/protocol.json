@@ -1,0 +1,43 @@
+{
+  "task": "HotpotQA task adaptation, separate from Qasper zero-shot transfer",
+  "train_count": 2000,
+  "validation_count": 300,
+  "test_count": 200,
+  "split_seed": 42,
+  "source_training_split": "official HotpotQA distractor train, 90447 rows",
+  "initial_checkpoint": "/root/autodl-tmp/CPMB_phi/results/qasper_eos_kd_3epochs_v1/formal/checkpoints/checkpoint_best.pt",
+  "initial_checkpoint_sha256": "b58e813002d984e1a01169d1e55931f95ee7915b2edd20c8fb3c5a14a5b5dfb4",
+  "frozen": [
+    "Llama backbone",
+    "Phi backbone"
+  ],
+  "trainable": [
+    "sender packet encoder",
+    "Phi memory bus"
+  ],
+  "epochs": 5,
+  "learning_rate": 2e-05,
+  "ce_weight": 1,
+  "token_kd_weight": 0.3,
+  "temperature": 2,
+  "packet": [
+    32,
+    256
+  ],
+  "sender_input_cap": 16384,
+  "teacher_input_cap": 32768,
+  "receiver_cap": 4096,
+  "injection_scale": 1,
+  "generation": "greedy max64 with Phi stop-token list",
+  "selection": "highest validation F1 across 5 epoch-end evaluations, earliest tie",
+  "baseline_protocol": "reuse same 200 test rows and native chat short answer baselines from preceding HotpotQA run",
+  "supporting_facts": "stored only, not used for model input or supervision",
+  "test_scope": "previously observed test; this is exploratory target-task adaptation",
+  "source_experiment": "/root/autodl-tmp/CPMB_phi/results/hotpotqa_task_adaptation_v1",
+  "initialization": "same Qasper checkpoint, fresh optimizer and steps; not continued from previous adapted checkpoint",
+  "change_vs_reference": [
+    "KD 0.1 to 0.3",
+    "epochs 3 to 5"
+  ],
+  "existing_caches_reused": true
+}

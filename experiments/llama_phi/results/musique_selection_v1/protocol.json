@@ -1,0 +1,47 @@
+{
+  "created": "2026-11-19T20:21:45.684725",
+  "parent_checkpoint": "/root/autodl-tmp/CPMB_phi/results/musique_task_adaptation_v1/formal/checkpoints/checkpoint_best.pt",
+  "baseline_validation": "/root/autodl-tmp/CPMB_phi/results/musique_length_matched_v1/initial/scored.jsonl",
+  "baseline_long_trained_validation": "/root/autodl-tmp/CPMB_phi/results/musique_length_matched_v1/formal/verified.json",
+  "data": "/root/autodl-tmp/CPMB_phi/results/musique_length_matched_v1/data",
+  "teacher_cache": "/root/autodl-tmp/CPMB_phi/results/musique_length_matched_v1/teacher_cache",
+  "variants": {
+    "expanded": {
+      "t_sel": 384,
+      "t_cand": 576,
+      "candidate_quota": 1,
+      "final_quota": 0
+    },
+    "balanced": {
+      "t_sel": 192,
+      "t_cand": 288,
+      "candidate_quota": 2,
+      "final_quota": 2
+    },
+    "combined": {
+      "t_sel": 384,
+      "t_cand": 576,
+      "candidate_quota": 2,
+      "final_quota": 2
+    }
+  },
+  "packet": [
+    32,
+    256
+  ],
+  "seed": 42,
+  "training": {
+    "epochs": 3,
+    "lr": 2e-05,
+    "CE": 1,
+    "KD": 0.1,
+    "T": 2,
+    "batch": 1,
+    "grad_accumulation": 8
+  },
+  "selection": "Evaluate all three modified selectors using identical frozen parent checkpoint on 240 long validation examples; train only highest validation F1 modified selector, tie order expanded,balanced,combined. Select final checkpoint among that selector initial and three epochs using max-alias validation F1. Compare selected candidate versus unchanged long-trained baseline on validation for primary method declaration. One secondary test of fixed candidate, no further test-based tuning.",
+  "balanced_algorithm": "Reserve highest-scoring two candidate positions in each 256-token window, without gold labels; candidate stage quota also two. Reserved coverage takes priority over redundancy. Remaining slots use same cross-layer key cosine threshold 0.9 greedy deduplication against all reserved and accepted positions, then deferred score-order fill. If reserve exceeds budget, interleave windows by rank before truncation.",
+  "scoring": "Unchanged max token F1 over accepted aliases; test n=200; paired percentile bootstrap10000 seed4203 using component-connected groups.",
+  "cache": "New per-variant cache with data+selector+algorithm SHA256; no original selected-input cache reuse",
+  "limitations": "Exploratory known-test single seed; synthetic long documents; not Qasper-only transfer"
+}

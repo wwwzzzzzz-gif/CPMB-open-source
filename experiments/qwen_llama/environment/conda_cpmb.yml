@@ -1,0 +1,18 @@
+name: cpmb
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip>=23.0
+  - setuptools>=68
+  - wheel
+  - pip:
+      - -r requirements.txt
+
+# Note:
+# - This environment is intentionally minimal for phase 1.
+# - If you later need a CUDA-specific Torch build, replace the pip Torch install
+#   with the wheel/index strategy that matches the target machine.

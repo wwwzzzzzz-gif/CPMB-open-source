@@ -1,0 +1,32 @@
+{
+  "task": "ARC-C actual packet reading mechanism audit",
+  "source": "arc_challenge_kd05_3epochs_v1",
+  "split": "all 299 validation rows; test untouched",
+  "checkpoints": [
+    "validation best",
+    "epoch 3 final"
+  ],
+  "greedy_conditions_best": [
+    "correct",
+    "same-label wrong",
+    "different-label wrong",
+    "packet mean repeated through same trained KV and attention",
+    "zero",
+    "no-bus same prompt"
+  ],
+  "candidate_scores": "diagnostic only, actual 3-5 labels; not replacing official generation metric",
+  "sender_diagnostics": [
+    "FP32, BF16, FP16 slot diversity",
+    "attention weight recomputation from actual trained pool inputs"
+  ],
+  "receiver_diagnostics": [
+    "full K/V mapping",
+    "answer-boundary attention",
+    "gate",
+    "injection relative norm"
+  ],
+  "gradient_diagnostic": "CE gradients on first16 validation rows, no optimization",
+  "precision_control": "first16 same questions and weights, BF16 vs FP32 packet, receiver hidden precision unchanged",
+  "donor_rule": "deterministic next validation row with same/different label; gold used only for donor grouping and scoring",
+  "no_untrained_mean_add_projection_used": true
+}

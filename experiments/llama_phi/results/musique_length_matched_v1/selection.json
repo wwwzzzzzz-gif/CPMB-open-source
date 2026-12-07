@@ -1,0 +1,8 @@
+{
+  "selected": "long_trained",
+  "initial_long_validation_f1": 0.1614580673955674,
+  "trained_best_long_validation_f1": 0.16188315157065156,
+  "trained_best_step": 1600,
+  "rule": "higher F1 on independent long validation; ties retain initial checkpoint",
+  "timestamp": 1795086828.693034
+}

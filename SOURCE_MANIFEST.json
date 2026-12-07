@@ -1,0 +1,26 @@
+[
+  {
+    "directory": "experiments/llama_mistral",
+    "source_branch": "954",
+    "source_commit": "bee18247040b941f3882b1c91b4a9234a81f4c9c",
+    "selected_files": 132
+  },
+  {
+    "directory": "experiments/qwen_llama",
+    "source_branch": "969",
+    "source_commit": "dce439d842516b71958714d0cec8857c17079722",
+    "selected_files": 174
+  },
+  {
+    "directory": "experiments/llama_phi",
+    "source_branch": "phi实验",
+    "source_commit": "5eab068788247fcaf67df8f763798d48198817da",
+    "selected_files": 1901
+  },
+  {
+    "directory": "experiments/controlled_fact_transfer",
+    "source_branch": "补实验",
+    "source_commit": "04f3974a200777b1e088a287f0164cd38411b4e6",
+    "selected_files": 310
+  }
+]

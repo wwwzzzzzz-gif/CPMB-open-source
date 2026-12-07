@@ -1,0 +1,21 @@
+{
+  "stage": "formal",
+  "count": 200,
+  "results": {
+    "cpmb": {
+      "f1": 0.22803516813516814,
+      "exact_match": 0.155,
+      "count": 200
+    },
+    "no_comm": {
+      "f1": 0.228096154180451,
+      "exact_match": 0.11,
+      "count": 200
+    },
+    "text_comm": {
+      "f1": 0.3589519594463059,
+      "exact_match": 0.2,
+      "count": 200
+    }
+  }
+}

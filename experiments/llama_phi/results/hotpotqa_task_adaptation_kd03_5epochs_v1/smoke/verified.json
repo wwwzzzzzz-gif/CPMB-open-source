@@ -1,0 +1,12 @@
+{
+  "stage": "smoke",
+  "train_count": 16,
+  "epochs": 1,
+  "final_step": 16,
+  "best_step": 16,
+  "best_validation_f1": 0.5166666666666666,
+  "initialized_from": "/root/autodl-tmp/CPMB_phi/results/hotpotqa_task_adaptation_kd03_5epochs_v1/initial_checkpoint.pt",
+  "test_count": 4,
+  "f1": 0.5166666666666666,
+  "exact_match": 0.25
+}

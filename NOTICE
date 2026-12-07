@@ -1,0 +1,4 @@
+CPMB: Cache-Packet Memory Bus
+Copyright 2026 CPMB contributors.
+
+This release collects original CPMB research implementations from the source commits listed in SOURCE_MANIFEST.json.

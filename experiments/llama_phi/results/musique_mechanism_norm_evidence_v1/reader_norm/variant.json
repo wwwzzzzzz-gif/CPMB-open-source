@@ -1,0 +1,6 @@
+{
+  "name": "reader_norm",
+  "sender_norm": false,
+  "reader_norm": true,
+  "evidence_topk": 0
+}

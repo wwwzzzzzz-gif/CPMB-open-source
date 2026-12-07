@@ -1,0 +1,26 @@
+{
+  "created": "2026-11-20 08:46:32 CST",
+  "count": 240,
+  "data": "same synthetic-long validation used in earlier MuSiQue diagnosis",
+  "checkpoint": "/root/autodl-tmp/CPMB_phi/results/musique_length_matched_v1/formal/checkpoints/checkpoint_best.pt",
+  "packet": [
+    32,
+    256
+  ],
+  "t_sel": 192,
+  "t_cand": 288,
+  "weights_frozen": true,
+  "training": false,
+  "conditions": [
+    "CPMB full context archived baseline",
+    "CPMB gold-support-only context",
+    "Full-Text full context",
+    "Full-Text gold-support-only context"
+  ],
+  "support_construction": "Exact gold supporting paragraphs identified using official validation is_supporting. Preserve original paragraph text, header and relative order; remove other paragraphs; do not append final or intermediate answers. This is oracle diagnosis, not deployable retrieval or test performance.",
+  "prompts": "CPMB retains trained Question/Answer receiver prompt and original scientific-paper sender prompt; Full-Text uses same native Phi short-answer chat template for both full and oracle contexts, matching earlier MuSiQue Full-Text baseline. Differences between model interfaces remain explicit.",
+  "decode": "greedy64, native Phi stop IDs32007,32001,32000, float16SDPA; packetBF16",
+  "scoring": "original whole-output maxF1/EM over accepted aliases, first nonempty line only as prespecified secondary output-format sensitivity for all4conditions.",
+  "bootstrap": "10000percentile,seed4203,clusters are connected components of shared official component_ids within240validation questions; paired differences",
+  "limitations": "Exploratory oracle ablation on validation used for earlier checkpoint selection. No formal test results and no guarantee of attainable F1 ceiling. Shorter contexts also change positions/attention, so oracle gains cannot uniquely isolate retrieval."
+}

@@ -1,0 +1,30 @@
+{
+  "stage": "formal",
+  "train_count": 1600,
+  "epochs": 3,
+  "minibatches": 4800,
+  "optimizer_updates": 600,
+  "best_step": 4800,
+  "best_validation_f1": 0.15826001544751545,
+  "intermediate_audit": {
+    "stage": "formal",
+    "aux_weight": 0.5,
+    "training_forwards": 4800,
+    "auxiliary_questions": 6330,
+    "gradient_check": {
+      "encoder": 0.44949108025326356,
+      "reader": 11.158407739937422
+    },
+    "sender_packet_reused": true,
+    "auxiliary_targets": "all nonfinal official decomposition answers, earlier reference expansion training-only",
+    "training_map_sha256": "27f3dde87384519f12161f1eebbbd98c103f7e10c1ebfd3aa8595ccea0165c09"
+  },
+  "supervised_eos_rows": 11130,
+  "parameters": {
+    "total_trainable_parameters": 3140867,
+    "sender_backbone_trainable_parameters": 0,
+    "receiver_backbone_trainable_parameters": 0,
+    "packet_encoder_trainable_parameters": 664832,
+    "receiver_adapter_trainable_parameters": 2476035
+  }
+}

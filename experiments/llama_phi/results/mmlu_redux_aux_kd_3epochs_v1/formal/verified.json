@@ -1,0 +1,11 @@
+{
+  "best_step": 6386,
+  "best_epoch": 2,
+  "best_validation_accuracy": 0.724007561436673,
+  "final_step": 9579,
+  "results": {
+    "cpmb": 0.7164040778498609,
+    "no_comm": 0.7136237256719185,
+    "text_comm": 0.742354031510658
+  }
+}

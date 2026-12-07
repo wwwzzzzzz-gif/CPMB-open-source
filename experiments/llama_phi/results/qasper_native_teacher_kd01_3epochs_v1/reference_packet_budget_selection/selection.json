@@ -1,0 +1,29 @@
+{
+  "selected": {
+    "t_sel": 192,
+    "t_cand": 288,
+    "count": 200,
+    "f1": 0.17453411026256638,
+    "exact_match": 0.13
+  },
+  "criterion": "highest Qasper validation F1, ties 192",
+  "results": [
+    {
+      "t_sel": 192,
+      "t_cand": 288,
+      "count": 200,
+      "f1": 0.17453411026256638,
+      "exact_match": 0.13
+    },
+    {
+      "t_sel": 384,
+      "t_cand": 576,
+      "count": 200,
+      "f1": 0.17121846039519237,
+      "exact_match": 0.125
+    }
+  ],
+  "checkpoint": "/root/autodl-tmp/CPMB_phi/results/qasper_eos_kd_3epochs_v1/formal/checkpoints/checkpoint_best.pt",
+  "sha256": "b58e813002d984e1a01169d1e55931f95ee7915b2edd20c8fb3c5a14a5b5dfb4",
+  "no_target_training": true
+}

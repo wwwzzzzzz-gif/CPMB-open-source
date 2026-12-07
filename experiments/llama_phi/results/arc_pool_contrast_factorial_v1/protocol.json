@@ -1,0 +1,38 @@
+{
+  "task": "ARC-C 2x2 pooling/contrastive comparison",
+  "baseline": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1",
+  "baseline_reuse": "same seed42 data optimizer updates and decoder; verify original validation reproduction",
+  "arms": [
+    "baseline",
+    "pool_only",
+    "contrast_only",
+    "combined"
+  ],
+  "shared": {
+    "epochs": 3,
+    "seed": 42,
+    "learning_rate": 0.0001,
+    "token_kd_weight": 0.5,
+    "temperature": 2,
+    "packet": [
+      64,
+      256
+    ],
+    "injection_scale": 1,
+    "train": 1119,
+    "validation": 299,
+    "test": 1172
+  },
+  "pool_change": "unit-normalize per-head projected pool Q/K; cosine attention temperature0.2; unchanged V and output projection",
+  "contrast_change": "CE+0.5KD+0.1*softplus(0.2 - (correct gold log-odds margin - random wrong-packet gold log-odds margin)); same receiver question; donor sampled from training only independent of labels",
+  "no_extra_trainable_parameters": true,
+  "selection": "highest validation correct count; ties baseline then pool_only then contrast_only then combined",
+  "test": "evaluate selected arm only after validation selection; reuse baseline test if baseline selected",
+  "mechanism_validation": "all299; deterministic next-row wrong donor, same question, same decoding; candidate score CI and slot variation",
+  "scope": "method modifications; exploratory single-seed results, previously observed test",
+  "data_sha256": {
+    "train": "cb04fa65e331130c9fff2f4abd787bc3b2a7105d0c3e5b9248544f5b1c9e3dc8",
+    "validation": "209967f62a9a0e1adaf72addd6dcf18725e91dc9d221c8d9637f375a2fcb3f07",
+    "test": "084f77f1b8a4d158dfe5c616aea43b4568d5c09d4d59812b7553300a30bb496a"
+  }
+}

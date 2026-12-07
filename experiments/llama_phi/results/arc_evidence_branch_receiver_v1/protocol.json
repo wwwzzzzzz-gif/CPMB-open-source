@@ -1,0 +1,37 @@
+{
+  "task": "ARC-C frozen packet encoder, receiver evidence-branch control",
+  "source_checkpoint": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1/formal/checkpoints/checkpoint_best.pt",
+  "checkpoint_sha256": "b8fd407ed2d9b84307af5469cabf046017ca5fc4dfe6f975a993476dd6bfe91f",
+  "arms": [
+    "original initial reference",
+    "warm retrained original bus",
+    "warm retrained bus plus evidence branch"
+  ],
+  "shared": {
+    "epochs": 3,
+    "seed": 42,
+    "learning_rate": 5e-05,
+    "ce_weight": 1,
+    "token_kd_weight": 0.5,
+    "kd_temperature": 2,
+    "packet": [
+      64,
+      256
+    ],
+    "injection_scale": 1,
+    "train": 1119,
+    "validation": 299,
+    "test": 1172
+  },
+  "freeze": [
+    "Llama backbone",
+    "Phi backbone",
+    "original trained sender encoder"
+  ],
+  "branch": "training-only per-coordinate centering/std of BF16 packet slot mean, clip[-5,5], down256x64-SiLU-up64x3072, hidden/evidence-conditioned gate, zero initialized up projection, injected at10,18,26",
+  "normalization_data": "all1119 training packets only; no answer use",
+  "checkpoint_policy": "highest validation accuracy for each trained arm, earliest ties",
+  "test_policy": "predeclared control and evidence arms both evaluated; no test-driven choice or retuning",
+  "prediction": "Phi greedy generation and original label parser; no external answer head",
+  "scope": "single-seed exploratory architectural modification; known test set"
+}

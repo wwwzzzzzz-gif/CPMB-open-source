@@ -1,0 +1,42 @@
+{
+  "selected": {
+    "name": "continued_control",
+    "validation_f1": 0.16409708651484967,
+    "best_step": 1600,
+    "path": "/root/autodl-tmp/CPMB_phi/results/musique_improvement_v2/continued_control"
+  },
+  "all_validation_results": [
+    {
+      "name": "original_adaptation",
+      "validation_f1": 0.16187473406223407,
+      "best_step": 4800,
+      "path": "/root/autodl-tmp/CPMB_phi/results/musique_task_adaptation_v1"
+    },
+    {
+      "name": "continued_control",
+      "validation_f1": 0.16409708651484967,
+      "best_step": 1600,
+      "path": "/root/autodl-tmp/CPMB_phi/results/musique_improvement_v2/continued_control"
+    },
+    {
+      "name": "normalized_pool",
+      "validation_f1": 0.16368041984818302,
+      "best_step": 1600,
+      "path": "/root/autodl-tmp/CPMB_phi/results/musique_improvement_v2/normalized_pool"
+    },
+    {
+      "name": "native_chat_only",
+      "validation_f1": 0.1621064814814815,
+      "best_step": 4800,
+      "path": "/root/autodl-tmp/CPMB_phi/results/musique_improvement_v2/native_chat_only"
+    },
+    {
+      "name": "native_chat_normalized_pool",
+      "validation_f1": 0.16377314814814814,
+      "best_step": 4800,
+      "path": "/root/autodl-tmp/CPMB_phi/results/musique_improvement_v2/native_chat_normalized_pool"
+    }
+  ],
+  "selection_unix": 1795065115.8946404,
+  "rule": "highest validation F1; ties prefer original, continued control, normalized pool, native chat, combined"
+}

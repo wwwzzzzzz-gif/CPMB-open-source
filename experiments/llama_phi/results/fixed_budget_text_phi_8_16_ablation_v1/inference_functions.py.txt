@@ -1,0 +1,48 @@
+def save(name,x):
+ p=r/name;tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(json.dumps(x,indent=2)+'\n');tmp.replace(p)
+
+def status(s):(r/'status').write_text(s+'\n');print(time.strftime('%F %T %Z'),s,flush=True)
+
+def backend(t):
+ for layer in loaded.model.model.layers:layer.self_attn.__class__=phi.Phi3SdpaAttention if t['backend']=='sdpa' else phi.Phi3Attention
+ loaded.model.eval()
+
+def source(row,t):
+ if t['kind']=='mcqa':return str(row.get('sender_input') or row.get('context') or ('Fact:\n'+str(row.get('fact1') or row.get('fact') or row.get('meta',{}).get('fact1','')))).strip()
+ return row['context'].strip()
+
+def render(row,t,text):
+ if t['kind']=='mcqa':
+  receiver=row.get('receiver_input') or 'Question:\n'+row['question'].strip()+'\n\nChoices:\n'+'\n'.join(c['label']+'. '+c['text'] for c in row['choices']);return build_openbookqa_text_comm_prompt_from_fields(receiver_text=receiver,sender_text=text)
+ if t['template']=='original_raw_longqa':return 'Question:\n'+row['question'].strip()+'\n\nContext:\n'+text.strip()+'\n\nAnswer:\n'
+ user='Answer the question with a short answer only. Do not explain or repeat the question.\n\nQuestion:\n'+row['question'].strip()+'\n\nContext:\n'+text.strip();return loaded.tokenizer.apply_chat_template([{'role':'user','content':user}],tokenize=False,add_generation_prompt=True)
+
+def predict(row,t,text):
+ prompt=render(row,t,text);tok=loaded.tokenizer;special=t['template']!='existing_native_chat_short_answer';enc=tok(prompt,add_special_tokens=special,return_tensors='pt');n=enc['input_ids'].shape[1];assert n<=(1024 if t['kind']=='mcqa' and t['scoring']=='generate' else 2048 if t['kind']=='mcqa' else 32768);enc={k:v.to(loaded.device) for k,v in enc.items()};scores=None
+ if t['scoring']=='option_logprob':
+  labels=[c['label'] for c in row['choices']];ss=compute_causal_lm_option_logprobs(model=loaded.model,tokenizer=tok,device=loaded.device,prompts=[prompt],max_input_length=2048,option_labels=labels)[0];assert torch.isfinite(ss).all();scores=dict(zip(labels,ss.float().cpu().tolist()));pred=max(scores,key=scores.get);raw=''
+ else:
+  stops=tok.eos_token_id if t['kind']=='mcqa' else [32007,32001,32000]
+  with torch.no_grad():out=loaded.model.generate(**enc,max_new_tokens=t['max_new_tokens'],do_sample=False,pad_token_id=tok.pad_token_id,eos_token_id=stops)
+  raw=tok.decode(out[0][n:],skip_special_tokens=True).strip()
+  if t['kind']=='mcqa':
+   if t['name']=='ARC-C':pred=parse_prediction(raw,set(c['label'] for c in row['choices']))
+   else:
+    match=re.search(r'\b([ABCD])\b',raw) or re.search(r'\b([abcd])\b',raw);pred=match.group(1).upper() if match else ''
+  else:pred=raw
+ return {'prediction':pred,'raw_output':raw,'option_logprobs':scores,'prompt':prompt,'prompt_token_count':n,'prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest()}
+
+def evaluate(row,t):
+ begin=time.time();src=source(row,t);query=row['question']
+ if t['kind']=='mcqa':query+='\n'+'\n'.join(c['text'] for c in row['choices'])
+ selection=select_fixed_budget_text(source_text=src,query_text=query,tokenizer=loaded.tokenizer,budget=t['budget'],k1=1.2,b=.75);info=selection.to_dict();text=selection.selected_text;assert receiver_token_count(loaded.tokenizer,text)<=t['budget'];out=predict(row,t,text);out.update(id=row['id'],dataset=t['name'],selected_text=text,selection=info,source_sha256=hashlib.sha256(src.encode()).hexdigest(),elapsed_seconds=time.time()-begin)
+ if t['kind']=='mcqa':out.update(gold=row['answer'].strip().upper(),pred=out['prediction'],correct=out['prediction']==row['answer'].strip().upper())
+ else:
+  answers=row.get('answers') or [row['answer']];assert all(isinstance(a,str) for a in answers);ms=[score_prediction(out['prediction'],a) for a in answers];out.update(gold_answer=row['answer'],answers=answers,f1=max(x.f1 for x in ms),exact_match=max(x.exact_match for x in ms),single_answer_f1=score_prediction(out['prediction'],row['answer']).f1)
+ return out
+
+def summary(t,rows):
+ obj={'dataset':t['name'],'count':len(rows),'expected_count':t['count'],'budget':t['budget'],'metric':'accuracy' if t['kind']=='mcqa' else 'F1','mean_payload_tokens':statistics.mean(x['selection']['selected_receiver_tokens'] for x in rows),'max_payload_tokens':max(x['selection']['selected_receiver_tokens'] for x in rows),'mean_payload_utf8_bytes':statistics.mean(x['selection']['selected_utf8_bytes'] for x in rows),'full_message_fit_count':sum(x['selection']['full_message_fit'] for x in rows),'raw_predictions_path':str(r/t['name']/'predictions.jsonl'),'protocol':t}
+ if t['kind']=='mcqa':obj.update(correct=sum(x['correct'] for x in rows),accuracy=statistics.mean(x['correct'] for x in rows),invalid=sum(not x['pred'] for x in rows))
+ else:obj.update(f1=statistics.mean(x['f1'] for x in rows),exact_match=statistics.mean(x['exact_match'] for x in rows))
+ return obj

@@ -1,0 +1,17 @@
+{
+  "recommended_by_validation": {
+    "name": "initial",
+    "validation_correct": 262,
+    "validation_accuracy": 0.8762541806020067,
+    "best_step": 2238,
+    "best_epoch": 2,
+    "parameter_summary": {
+      "total_trainable_parameters": 5508355,
+      "sender_backbone_trainable_parameters": 0,
+      "receiver_backbone_trainable_parameters": 0,
+      "packet_encoder_trainable_parameters": 673024,
+      "receiver_adapter_trainable_parameters": 4835331
+    }
+  },
+  "rule": "highest validation accuracy, ties initial then control then evidence; both new arms will be tested as predeclared controls"
+}

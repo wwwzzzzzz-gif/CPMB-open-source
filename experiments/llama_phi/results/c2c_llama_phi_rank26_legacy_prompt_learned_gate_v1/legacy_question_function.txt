@@ -1,0 +1,4 @@
+def build_cpmb_receiver_prompt(question: str) -> str:
+    if use_arc_challenge_prompt_style():
+        return f'Answer the multiple-choice science question. Choose only one option from A, B, C, or D.\n\nQuestion:\n{question.strip()}\n\nAnswer:\n'
+    return f'Question:\n{question.strip()}\n\nAnswer:\n'

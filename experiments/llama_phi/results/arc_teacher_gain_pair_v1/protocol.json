@@ -1,0 +1,34 @@
+{
+  "created": "2026-11-19 15:31:22 CST",
+  "base": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1",
+  "seed": 42,
+  "epochs": 3,
+  "kd_weight": 0.5,
+  "temperature": 2,
+  "lr": 0.0001,
+  "batch_size": 1,
+  "gradient_accumulation": 4,
+  "packet": [
+    64,
+    256
+  ],
+  "injection_scale": 1,
+  "arms": {
+    "weighted_only": 0,
+    "pair01": 0.1,
+    "pair03": 0.3
+  },
+  "teacher_statistics": "all1119train+299validation, both greedy generation and four/candidate-label conditional scores; no test statistics for selection",
+  "helpful": "candidate and greedy agree FullText correct and NoComm wrong",
+  "helpful_loss_multiplier": 2,
+  "teacher_wrong": "candidate FullText answer incorrect -> token KD disabled, gold CE retained",
+  "pair_donors": "three train-only different-context candidates per helpful question; choose largest positive reduction in teacher gold-option probability; require >=0.05 reduction at T2; otherwise skip pair loss",
+  "pair_target": "FullText correct-context option probability vector minus same-question wrong-context probability vector, T2",
+  "pair_loss": "mean squared error between teacher and student positive-minus-negative option probability vectors; weighted with base CE+KD",
+  "validation_selection": "full299 unfiltered, greedy accuracy, retain baseline on ties; no test-driven selection",
+  "final_test": "selected configuration only on all1172; original NoComm/FullText predictions retained",
+  "training": "joint trainable sender encoder and receiver bus; frozen Llama and Phi backbones; fresh interface initialization with seed42, matching baseline",
+  "limitations": "single seed exploratory training-objective modification; previously inspected test set",
+  "pair_loss_temperature_squared_scaling": true,
+  "teacher_pair_statistics_rng_seed": 4213
+}

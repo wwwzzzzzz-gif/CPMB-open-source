@@ -1,0 +1,140 @@
+{
+  "method": "c2c_qasper_v03",
+  "sender_model_name_or_path": "${CPMB_MODEL_ROOT}/Qwen2.5-7B-Instruct",
+  "receiver_model_name_or_path": "${CPMB_MODEL_ROOT}/Llama-3.1-8B-Instruct",
+  "sender_layers": [
+    12,
+    16,
+    20,
+    24
+  ],
+  "receiver_layers": [
+    10,
+    18,
+    26
+  ],
+  "layer_map": {
+    "10": [
+      16
+    ],
+    "18": [
+      20
+    ],
+    "26": [
+      24
+    ]
+  },
+  "max_sender_input_length": 4096,
+  "max_receiver_input_length": 4096,
+  "receiver_context_mode": "question_only",
+  "receiver_saw_context": false,
+  "sender_saw_context": true,
+  "mapped_kv_segment": "question",
+  "prompt_order": "sender_context_then_question_receiver_question_only",
+  "prompt_style": "receiver_question_only",
+  "sender_prompt_style": "sender_context_question",
+  "receiver_prompt_style": "receiver_question_only",
+  "clean_communication_only": true,
+  "use_sender_kv_cache": true,
+  "sender_kv_cache_dir": "${CPMB_CACHE_ROOT}/main_table/qwen_llama_v01/qasper/c2c_train",
+  "sender_model_loaded": false,
+  "sender_kv_cache_manifest": {
+    "cache_format_version": 1,
+    "dataset": "qasper",
+    "split": "train",
+    "sender_model": "${CPMB_MODEL_ROOT}/Qwen2.5-7B-Instruct",
+    "sender_layers": [
+      12,
+      16,
+      20,
+      24
+    ],
+    "sender_layer_dims": {
+      "12": {
+        "sender_key_dim": 512,
+        "sender_value_dim": 512
+      },
+      "16": {
+        "sender_key_dim": 512,
+        "sender_value_dim": 512
+      },
+      "20": {
+        "sender_key_dim": 512,
+        "sender_value_dim": 512
+      },
+      "24": {
+        "sender_key_dim": 512,
+        "sender_value_dim": 512
+      }
+    },
+    "max_context_tokens": 4096,
+    "max_sender_input_length": 4096,
+    "dtype": "bf16",
+    "shard_size": 128,
+    "num_samples": 2590,
+    "created_at": "2026-07-21T03:10:55.815037+00:00",
+    "prompt_order": "context_then_question",
+    "mapped_kv_segment": "question"
+  },
+  "cache_prompt_compatible": true,
+  "sender_cache_num_samples": 2590,
+  "sender_cache_format_version": 1,
+  "sender_cache_split": "train",
+  "sender_cache_max_sender_input_length": 4096,
+  "sender_cache_sender_layers": [
+    12,
+    16,
+    20,
+    24
+  ],
+  "fuser": "official_mlp",
+  "fuser_rank": -1,
+  "normalize_kv": true,
+  "c2c_total_kv_pairs": 6,
+  "c2c_target_comm_bytes_bf16": -1,
+  "cpmb_reference_bytes": 16384,
+  "cpmb_slots": 32,
+  "cpmb_latent_dim": 256,
+  "c2c_comm_ratio_to_cpmb": -1.0,
+  "c2c_token_selection_strategy": "uniform_stride",
+  "token_selection_strategy": "uniform_stride",
+  "c2c_budget_allocation": "even_by_receiver_layer",
+  "per_layer_budget": {
+    "10": 2,
+    "18": 2,
+    "26": 2
+  },
+  "per_layer_stream_budget": {
+    "10": {
+      "16": 2
+    },
+    "18": {
+      "20": 2
+    },
+    "26": {
+      "24": 2
+    }
+  },
+  "per_layer_selected_count": {
+    "10": 2,
+    "18": 2,
+    "26": 2
+  },
+  "total_selected_kv_pairs": 6,
+  "total_selected_vectors": 12,
+  "actual_estimated_comm_bytes_bf16": 12288,
+  "max_estimated_comm_bytes_bf16": 12288,
+  "fuser_type": "official_mlp",
+  "projector_hidden_dim": 80,
+  "projector_intermediate_dim": 80,
+  "projector_dropout": 0.1,
+  "layer_mapping_strategy": "last_aligned",
+  "gate_initial_temperature": 1.0,
+  "gate_final_temperature": 0.05,
+  "gate_anneal_steps": 260,
+  "parameter_summary": {
+    "sender_frozen_parameters": 0,
+    "receiver_frozen_parameters": 8030261248,
+    "c2c_trainable_parameters": 1471158
+  }
+}

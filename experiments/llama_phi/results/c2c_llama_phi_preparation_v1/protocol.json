@@ -1,0 +1,31 @@
+{
+  "created": "2026-11-20 11:56:50 CST",
+  "phase": "formal_queue_running",
+  "default_profile": "payload_matched",
+  "implementation": "isolated snapshot of existing project C2C-style code adapted forPhi fusedQKV; separate official reproduction not claimed",
+  "models_reused": true,
+  "datasets": [
+    "OpenBookQA",
+    "ARC-C",
+    "MMLU-R-Aux",
+    "Qasper",
+    "2Wiki",
+    "HotpotQA",
+    "MuSiQue"
+  ],
+  "train_interfaces": [
+    "OpenBookQA",
+    "ARC-C",
+    "MMLU-R-Aux",
+    "Qasper"
+  ],
+  "transfer": "same Qasper checkpoint for all3targets, no target-dataset training",
+  "transfer_average": "arithmetic mean F1 of2Wiki,HotpotQA,MuSiQue",
+  "configs": "/root/autodl-tmp/CPMB_phi/results/c2c_llama_phi_preparation_v1/configs",
+  "data_manifest": "/root/autodl-tmp/CPMB_phi/results/c2c_llama_phi_preparation_v1/data_manifest.json",
+  "profile_notes": "Legacy lowrank64 retained across tasks; cap raw sender BF16K/V payload to reference16/32KiB. Trainable parameter counts measured separately; no capacity fairness claim. Training epochs andbase LR prepared before any new C2C test scores.",
+  "original_code_retained": "/root/autodl-tmp/CPMB_phi/cpmb/src/cpmb",
+  "queue_state": "/root/autodl-tmp/CPMB_phi/results/c2c_llama_phi_preparation_v1/queue_state.json",
+  "queue_supervisor_pid": 14050,
+  "started_at": "2026-11-20T12:37:23.978683+08:00"
+}

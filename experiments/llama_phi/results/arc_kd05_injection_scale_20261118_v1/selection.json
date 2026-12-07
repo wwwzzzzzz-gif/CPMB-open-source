@@ -1,0 +1,48 @@
+{
+  "selected_scale": 0.5,
+  "rule": "Highest accuracy on all 299 validation rows. Ties prefer smaller scale, including zero.",
+  "validation_results": [
+    {
+      "scale": 0.0,
+      "correct": 258,
+      "count": 299,
+      "accuracy": 0.862876254180602,
+      "fixed_vs_no_bus": 0,
+      "harmed_vs_no_bus": 0
+    },
+    {
+      "scale": 0.25,
+      "correct": 259,
+      "count": 299,
+      "accuracy": 0.8662207357859532,
+      "fixed_vs_no_bus": 2,
+      "harmed_vs_no_bus": 1
+    },
+    {
+      "scale": 0.5,
+      "correct": 262,
+      "count": 299,
+      "accuracy": 0.8762541806020067,
+      "fixed_vs_no_bus": 5,
+      "harmed_vs_no_bus": 1
+    },
+    {
+      "scale": 0.75,
+      "correct": 262,
+      "count": 299,
+      "accuracy": 0.8762541806020067,
+      "fixed_vs_no_bus": 6,
+      "harmed_vs_no_bus": 2
+    },
+    {
+      "scale": 1.0,
+      "correct": 262,
+      "count": 299,
+      "accuracy": 0.8762541806020067,
+      "fixed_vs_no_bus": 7,
+      "harmed_vs_no_bus": 3
+    }
+  ],
+  "selected_at": "2026-11-18T12:25:38.133507+08:00",
+  "seconds": 450.1004023551941
+}

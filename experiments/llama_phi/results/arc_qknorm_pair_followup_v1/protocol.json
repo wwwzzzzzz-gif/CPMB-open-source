@@ -1,0 +1,21 @@
+{
+  "created": "2026-11-19 20:34:47 CST",
+  "base_checkpoint": "/root/autodl-tmp/CPMB_phi/results/arc_reader_qknorm_v1/sender_reader/formal/checkpoints/checkpoint_best.pt",
+  "first_stage": "All299 validation questions, correct vs teacher-chosen unrelated packet. Record raw packet, full projected K/V, normalized K used for attention, attention readout, gate-scaled delta before float16 addition, realized increment after float16 addition. Both actual end-to-end hidden states and same-hidden-state local controls. Difference is sensitivity, not semantic decodability.",
+  "second_stage": "If packet and projected V show nonzero differences, continue same checkpoint in two arms: unchanged CE+0.5tokenKD vs identical objective plus 1.0*4*MSE(student correct-minus-wrong option probabilities at T2, fixed teacher probability effect). No helpful upweighting or teacher-wrong KD changes; only pair loss differs. Active40 teacher-sensitive training pairs, donors training-only; unrelated packets not assumed to change the true answer.",
+  "training": {
+    "extra_epochs": 3,
+    "lr": 2e-05,
+    "seed": 42,
+    "batch_size": 1,
+    "grad_accumulation": 4,
+    "KD": 0.5,
+    "temperature": 2,
+    "train": 1119,
+    "validation": 299
+  },
+  "selection": "Full299 generated-option validation accuracy; compare pre-existing double-normalized baseline and both arms. Ties retain pre-existing baseline, then continuation, then paired. Fixed secondary tests for two arms after validation selection, no test-driven retuning.",
+  "test": "1172 generated-option accuracy, not F1. Existing known test; exploratory single seed. Paired bootstrap10000 and exact McNemar.",
+  "resources": "Reuse existing frozen sender KV and teacher caches read-only; sequential new arms, memory guard; preserve MuSiQue job.",
+  "limitations": "Teacher-effect matching on unrelated donor contexts does not constitute same-question counterfactual fact following proof."
+}

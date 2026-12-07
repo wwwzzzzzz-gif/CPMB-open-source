@@ -1,0 +1,27 @@
+{
+  "selected": {
+    "name": "continuation",
+    "accuracy": 0.8762541806020067,
+    "step": 1119
+  },
+  "validation": [
+    {
+      "name": "original_double_norm",
+      "accuracy": 0.8729096989966555,
+      "step": 2000
+    },
+    {
+      "name": "continuation",
+      "accuracy": 0.8762541806020067,
+      "step": 1119
+    },
+    {
+      "name": "paired",
+      "accuracy": 0.8762541806020067,
+      "step": 1119
+    }
+  ],
+  "rule": "full299 generated-option validation accuracy; ties keep original, then continuation, then paired; new-arm tests are predeclared secondary comparisons",
+  "selected_unix": 1795099172.0580964,
+  "test_used_for_selection": false
+}

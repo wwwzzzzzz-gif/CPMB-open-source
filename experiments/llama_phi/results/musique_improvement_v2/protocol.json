@@ -1,0 +1,33 @@
+{
+  "source": "/root/autodl-tmp/CPMB_phi/results/musique_task_adaptation_v1",
+  "diagnostic_split": "first 64 of existing validation set; no new test-driven tuning",
+  "diagnostic_conditions": [
+    "correct",
+    "wrong_other_answer",
+    "mean_repeated",
+    "no_bus_same_prompt",
+    "no_comm_native_chat"
+  ],
+  "planned_decision": "Use observed pool/reader statistics and validation comparisons to choose a limited correction, retain all results; test only validation-selected configuration.",
+  "test_known": true,
+  "seed": 42,
+  "design": "2x2 pooling normalization x native chat plus matched full-text teacher; continued-original control controls extra training",
+  "arms": [
+    "continued_control",
+    "normalized_pool",
+    "native_chat_only",
+    "native_chat_normalized_pool"
+  ],
+  "initial_checkpoint": "/root/autodl-tmp/CPMB_phi/results/musique_task_adaptation_v1/formal/checkpoints/checkpoint_best.pt",
+  "extra_epochs": 3,
+  "training_examples": 1600,
+  "validation_examples": 240,
+  "test_examples": 200,
+  "pool_temperature": 0.25,
+  "kd": 0.1,
+  "lr": 2e-05,
+  "teacher_token_alignment": "all 1600 rows checked; zero prefix or answer-token mismatches in original and native formats",
+  "selection": "highest alias-aware validation F1 among baseline and four arms; exact tie prefers baseline then continued_control then normalized_pool then native_chat_only then combined",
+  "test_access": "only the validation-selected configuration is newly evaluated on unchanged 200 known test questions",
+  "no_deletion": true
+}

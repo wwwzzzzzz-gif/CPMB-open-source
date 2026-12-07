@@ -1,0 +1,19 @@
+{
+  "task": "ARC-C auxiliary-information ablation",
+  "baseline": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1",
+  "variant": "existing fact + existing hint, appended in sender_input/context",
+  "question_choices_unchanged": true,
+  "gold_used_to_construct_variant": false,
+  "upstream_fact_hint_gold_visibility": "unverified, original generation prompts absent",
+  "kd_type": "token top64",
+  "kd_weight": 0.5,
+  "temperature": 2,
+  "learning_rate": 0.0001,
+  "injection_scale": 1,
+  "epochs": 3,
+  "seed": 42,
+  "selection": "best validation accuracy, earliest ties",
+  "new_sender_and_teacher_caches": true,
+  "evaluation": "matched No-Comm reused, new Full-Text and CPMB predictions; unchanged greedy parsing and accuracy",
+  "quality_scope": "tests utility of restored hints; does not certify factual correctness of all generated facts"
+}

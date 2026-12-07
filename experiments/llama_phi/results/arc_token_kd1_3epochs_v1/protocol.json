@@ -1,0 +1,24 @@
+{
+  "dataset": "ARC-C",
+  "sender": "Llama-3.1-8B-Instruct",
+  "receiver": "Phi-3.5-mini-instruct",
+  "source_experiment": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1",
+  "kd_type": "token top-64 vocabulary distillation, original code path",
+  "kd_weight": 1.0,
+  "kd_temperature": 2.0,
+  "injection_scale": 1.0,
+  "epochs": 3,
+  "seed": 42,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "learning_rate": 0.0001,
+  "ce_weight": 1.0,
+  "packet": [
+    64,
+    256
+  ],
+  "selection": "highest validation accuracy; earliest tie",
+  "test_count": 1172,
+  "teacher_cache": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd_3epochs_v1/teacher_cache",
+  "target_test_not_used_for_checkpoint_selection": true
+}

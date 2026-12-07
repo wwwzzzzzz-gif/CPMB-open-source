@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/CPMB_phi/results/c2c_phi_legacy_eos_kd01_continue3_v1/launch.py", line 10, in <module>
+    if code:raise RuntimeError('Training/evaluation queue failed')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Training/evaluation queue failed

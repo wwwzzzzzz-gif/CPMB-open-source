@@ -1,0 +1,25 @@
+import json,statistics,collections,hashlib
+from pathlib import Path
+import numpy as np
+from cpmb.eval.metrics import score_prediction
+r=Path(__file__).resolve().parent;old=r.parent/'musique_length_matched_v1';assert (r/'status').read_text().strip()=='completed' and (r/'candidate_tests_complete').exists() and (r/'trained_diagnostics_complete').exists();test=[json.loads(l) for l in (old/'data/test.jsonl').read_text().splitlines()];paths={'original_checkpoint':old/'formal/cpmb.jsonl','continued_new_weights':r/'candidate_continuation/predictions.jsonl','intermediate_new_weights':r/'candidate_intermediate/predictions.jsonl','No_Comm':r.parent/'musique_qasper_eos_kd_transfer_chat_v1/formal/no_comm.jsonl','Full_Text':r.parent/'musique_qasper_eos_kd_transfer_chat_v1/formal/text_comm.jsonl'};rows={};summary={};out=r/'candidate_scored';out.mkdir(exist_ok=True)
+for name,p in paths.items():
+ xs=[json.loads(l) for l in p.read_text().splitlines()];assert len(xs)==200 and [x['id'] for x in xs]==[x['id'] for x in test] and len({x['id'] for x in xs})==200;scored=[]
+ for x,g in zip(xs,test):
+  ans=g.get('answers') or [g['answer']];ms=[score_prediction(x['prediction'],a) for a in ans];ls=[l.strip() for l in x['prediction'].splitlines() if l.strip()];scored.append(dict(x,f1=max(m.f1 for m in ms),em=max(m.exact_match for m in ms),firstline_f1=max(score_prediction(ls[0] if ls else '',a).f1 for a in ans)))
+ rows[name]=scored;summary[name]={'count':200,'f1':statistics.mean(x['f1'] for x in scored),'em':statistics.mean(x['em'] for x in scored),'firstline_f1':statistics.mean(x['firstline_f1'] for x in scored),'mean_output_words':statistics.mean(len(x['prediction'].split()) for x in scored),'source':str(p)};(out/(name+'.jsonl')).write_text(''.join(json.dumps(x)+'\n' for x in scored))
+plan=json.loads((r/'candidate_test_plan.json').read_text())['plans']
+for n in ['continuation','intermediate']:
+ cfg=json.loads((r/('candidate_'+n)/'raw_summary.json').read_text())['config'];assert Path(cfg['checkpoint_path']).resolve()==Path(plan[n]['checkpoint']).resolve()
+manifest=json.loads((r.parent/'musique_task_adaptation_v1/data_manifest.json').read_text());groups=collections.defaultdict(list)
+for i,x in enumerate(test):groups[manifest['test_bootstrap_groups'][x['id']]].append(i)
+gi=[np.array(x) for x in groups.values()];gains={}
+for name,ref in [('intermediate_new_weights','continued_new_weights'),('intermediate_new_weights','original_checkpoint'),('intermediate_new_weights','No_Comm'),('continued_new_weights','original_checkpoint')]:
+ delta=np.array([x['f1']-y['f1'] for x,y in zip(rows[name],rows[ref])]);rng=np.random.default_rng(4203);dist=[]
+ for _ in range(10000):
+  ix=np.concatenate([gi[j] for j in rng.integers(0,len(gi),size=len(gi))]);dist.append(float(delta[ix].mean()))
+ gains[name+'_vs_'+ref]={'f1_gain':float(delta.mean()),'percentile95ci':np.quantile(dist,[.025,.975]).tolist(),'resamples':10000,'seed':4203,'group_count':len(gi),'unit':'official component-connected test groups'}
+hashes=json.loads((r/'hashes.json').read_text());assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in hashes.items());training=json.loads((r/'training_verification.json').read_text());selection=json.loads((r/'selection.json').read_text());diags=json.loads((r/'trained_checkpoint_diagnostics.json').read_text());diagnostic_summary={n:{k:v['summary'][k] for k in ['count','correct_f1','wrong_f1','identical_raw_predictions','mean_slot_relative_std']} for n,v in diags.items()}
+report={'actual_new_checkpoint_test_results':summary,'actual_new_checkpoint_paired_gains':gains,'trained_checkpoint_validation':training,'original_validation_selection_unchanged':selection,'new_checkpoint_mechanism_diagnostics':diagnostic_summary,'candidate_test_plan':str(r/'candidate_test_plan.json'),'primary_results':str(r/'final_results.json'),'scope':'Separate fixed secondary tests of each best TRAINED epoch checkpoint, after primary validation rule selected unchanged original checkpoint. Report all candidates; do not choose model based on these test scores. Single seed42,1600train,240val,200test,3extra epochs,CE+0.1KD,aux0.5 on2110nonfinal training subquestions;600matched optimizer updates; more decoder computation and labels in auxiliary arm. No intermediate answers at inference. Not Qasper-only transfer.'};(r/'complete_experiment_report.json').write_text(json.dumps(report,indent=2)+'\n');lines=['| Method / actual weights | Validation F1 | Test F1 | EM |','|---|---:|---:|---:|'];val={'original_checkpoint':selection['initial_validation_f1'],'continued_new_weights':plan['continuation']['best_validation_f1'],'intermediate_new_weights':plan['intermediate']['best_validation_f1']}
+for name in ['original_checkpoint','continued_new_weights','intermediate_new_weights']:lines.append('| %s | %.6f | %.6f | %.4f |'%(name,val[name],summary[name]['f1'],summary[name]['em']))
+(r/'COMPLETE_RESULTS.md').write_text('\n'.join(lines)+'\n\n'+report['scope']+'\n');print(json.dumps({'results':summary,'gains':gains,'trained_diagnostics':diagnostic_summary},indent=2))

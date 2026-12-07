@@ -1,0 +1,122 @@
+[
+  {
+    "rank": [
+      0.7416666547457377,
+      0.9729166626930237,
+      -13.0
+    ],
+    "region": "target",
+    "objective": false,
+    "nonlinear": false
+  },
+  {
+    "rank": [
+      0.6979166865348816,
+      0.9645833571751913,
+      -9.333333333333334
+    ],
+    "region": "target",
+    "objective": false,
+    "nonlinear": true
+  },
+  {
+    "rank": [
+      0.7229166825612386,
+      0.975000003973643,
+      -10.0
+    ],
+    "region": "target",
+    "objective": true,
+    "nonlinear": false
+  },
+  {
+    "rank": [
+      0.6604166825612386,
+      0.9666666785875956,
+      -6.0
+    ],
+    "region": "target",
+    "objective": true,
+    "nonlinear": true
+  },
+  {
+    "rank": [
+      0.7479166785875956,
+      0.9833333293596903,
+      -7.333333333333333
+    ],
+    "region": "contrast",
+    "objective": false,
+    "nonlinear": false
+  },
+  {
+    "rank": [
+      0.706250011920929,
+      0.9791666666666666,
+      -8.333333333333334
+    ],
+    "region": "contrast",
+    "objective": false,
+    "nonlinear": true
+  },
+  {
+    "rank": [
+      0.7145833571751913,
+      0.9854166706403097,
+      -4.0
+    ],
+    "region": "contrast",
+    "objective": true,
+    "nonlinear": false
+  },
+  {
+    "rank": [
+      0.6854166587193807,
+      0.981250007947286,
+      -5.666666666666667
+    ],
+    "region": "contrast",
+    "objective": true,
+    "nonlinear": true
+  },
+  {
+    "rank": [
+      0.6708333690961202,
+      0.9645833571751913,
+      -13.666666666666666
+    ],
+    "region": "all",
+    "objective": false,
+    "nonlinear": false
+  },
+  {
+    "rank": [
+      0.612500011920929,
+      0.9604166944821676,
+      -7.0
+    ],
+    "region": "all",
+    "objective": false,
+    "nonlinear": true
+  },
+  {
+    "rank": [
+      0.6812500158945719,
+      0.9645833571751913,
+      -21.666666666666668
+    ],
+    "region": "all",
+    "objective": true,
+    "nonlinear": false
+  },
+  {
+    "rank": [
+      0.6020833452542623,
+      0.9604166944821676,
+      -4.0
+    ],
+    "region": "all",
+    "objective": true,
+    "nonlinear": true
+  }
+]

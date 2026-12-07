@@ -1,0 +1,38 @@
+{
+  "objective": "Qasper-only training, HotpotQA transfer improvement",
+  "reference": "/root/autodl-tmp/CPMB_phi/results/qasper_eos_kd_3epochs_v1",
+  "single_training_change": "Full-Text teacher native Phi chat template plus short-answer instruction",
+  "unchanged": {
+    "seed": 42,
+    "epochs": 3,
+    "learning_rate": 5e-05,
+    "kd_weight": 0.1,
+    "temperature": 2,
+    "packet": [
+      32,
+      256
+    ],
+    "train_count": 2590,
+    "validation_count": 200,
+    "training_t_sel": 192,
+    "training_t_cand": 288,
+    "injection_scale": 1
+  },
+  "teacher_answer_alignment": "append exact student answer token IDs to teacher prefix, EOS excluded from KD as in baseline",
+  "packet_budget_validation_grid": [
+    [
+      192,
+      288
+    ],
+    [
+      384,
+      576
+    ]
+  ],
+  "budget_selection": "Qasper validation F1 only; original baseline reproduction asserted",
+  "target_training": false,
+  "target_test_count": 200,
+  "cache_policy": "reuse existing frozen sender cache, new teacher cache only",
+  "long_context_data_expansion": "deferred until these controls complete",
+  "extra_epochs_and_kd_grid": "deferred; no simultaneous uncontrolled combination"
+}

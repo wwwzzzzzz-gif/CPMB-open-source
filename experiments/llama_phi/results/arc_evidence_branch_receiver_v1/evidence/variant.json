@@ -1,0 +1,8 @@
+{
+  "name": "evidence",
+  "evidence_branch": true,
+  "sender_frozen": true,
+  "warm_start": true,
+  "branch_rank": 64,
+  "training_learning_rate": 5e-05
+}

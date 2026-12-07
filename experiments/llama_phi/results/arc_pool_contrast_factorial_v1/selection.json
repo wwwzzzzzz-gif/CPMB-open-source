@@ -1,0 +1,11 @@
+{
+  "selected": {
+    "name": "pool_only",
+    "validation_correct": 263,
+    "validation_accuracy": 0.8795986622073578,
+    "best_step": 2000,
+    "best_epoch": 2
+  },
+  "rule": "highest validation accuracy; ties prefer baseline, pool_only, contrast_only, combined",
+  "selection_unix": 1795013171.1657903
+}

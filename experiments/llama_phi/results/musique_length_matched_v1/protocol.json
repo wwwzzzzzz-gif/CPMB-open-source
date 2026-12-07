@@ -1,0 +1,27 @@
+{
+  "created": "2026-11-19 15:01:37 CST",
+  "question": "Does matching long-document training and validation improve MuSiQue LongBench performance?",
+  "initial_checkpoint": "/root/autodl-tmp/CPMB_phi/results/musique_task_adaptation_v1/formal/checkpoints/checkpoint_best.pt",
+  "algorithm_changes": false,
+  "train_count": 1600,
+  "validation_count": 240,
+  "target_length": [
+    15000,
+    16000
+  ],
+  "epochs": 3,
+  "seed": 42,
+  "lr": 2e-05,
+  "kd_weight": 0.1,
+  "kd_temperature": 2,
+  "packet": [
+    32,
+    256
+  ],
+  "sender_cache": "computed online, not persisted, because disk free47GiB",
+  "test": "same previously inspected200LongBench questions; never used to construct training or validation evidence",
+  "validation": "only for checkpoint selection, never trained",
+  "scope": "synthetic distractor augmentation matches length, not necessarily all LongBench content-distribution characteristics",
+  "storage_optimization": "Frozen sender extraction and deterministic selection are computed once per long sample; exact FP32 encoder inputs cached, not packets. Encoder and receiver retrained each step. Packet equivalence must be exactly zero on first8 cached samples per process.",
+  "estimated_fixed_input_cache_GiB": 6
+}

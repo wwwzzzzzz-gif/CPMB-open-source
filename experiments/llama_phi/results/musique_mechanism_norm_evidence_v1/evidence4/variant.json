@@ -1,0 +1,6 @@
+{
+  "name": "evidence4",
+  "sender_norm": false,
+  "reader_norm": false,
+  "evidence_topk": 4
+}

@@ -1,0 +1,9 @@
+{
+  "stage": "formal",
+  "train_count": 1600,
+  "epochs": 3,
+  "final_step": 4800,
+  "best_step": 4800,
+  "best_validation_f1": 0.1621064814814815,
+  "initialized_from": "/root/autodl-tmp/CPMB_phi/results/musique_improvement_v2/native_chat_only/initial_checkpoint.pt"
+}

@@ -1,0 +1,10 @@
+{
+  "eos_token": "<|endoftext|>",
+  "stop_token_ids": [
+    32007,
+    32001,
+    32000
+  ],
+  "attention_backend": "Phi3SdpaAttention",
+  "dtype": "torch.float16"
+}

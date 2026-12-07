@@ -1,0 +1,22 @@
+{
+  "initial_validation_f1": 0.16188315157065156,
+  "arms": {
+    "continuation": {
+      "trained_best_validation_f1": 0.15528120332396647,
+      "selected_validation_f1": 0.16188315157065156,
+      "selected_checkpoint": "/root/autodl-tmp/CPMB_phi/results/musique_length_matched_v1/formal/checkpoints/checkpoint_best.pt",
+      "selected_new": false,
+      "trained_best_step": 1600
+    },
+    "intermediate": {
+      "trained_best_validation_f1": 0.15826001544751545,
+      "selected_validation_f1": 0.16188315157065156,
+      "selected_checkpoint": "/root/autodl-tmp/CPMB_phi/results/musique_length_matched_v1/formal/checkpoints/checkpoint_best.pt",
+      "selected_new": false,
+      "trained_best_step": 4800
+    }
+  },
+  "recorded_before_test": 1795139065.736212,
+  "rule": "within arm max initial and epoch validation F1, ties retain initial; method ties prefer original then continuation then intermediate; all tests predeclared secondary comparisons",
+  "primary_selected_method": "original"
+}

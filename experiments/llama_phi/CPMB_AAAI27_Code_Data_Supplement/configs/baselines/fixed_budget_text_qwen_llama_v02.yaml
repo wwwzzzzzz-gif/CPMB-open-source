@@ -1,0 +1,19 @@
+protocol_name: fixed_budget_text_qwen_llama_v02
+implementation_origin: clean_room_reconstruction
+reconstructed_from_written_protocol: true
+legacy_code_available: false
+test_score_used_for_design: false
+model_pair:
+  sender: ${CPMB_MODEL_ROOT}/Qwen2.5-7B-Instruct
+  receiver: ${CPMB_MODEL_ROOT}/Llama-3.1-8B-Instruct
+  receiver_tokenizer: ${CPMB_MODEL_ROOT}/Llama-3.1-8B-Instruct
+bm25: {k1: 1.2, b: 0.75, lowercase: true, lexical_tokenization: unicode_word}
+generation: {do_sample: false, temperature: null, seed: 42}
+datasets:
+  openbookqa: {split: test, expected_count: 500, budget: 32, metric: accuracy}
+  arc_challenge: {split: test, expected_count: 1172, budget: 64, metric: accuracy}
+  mmlu_redux_aux: {split: test, expected_count: 1079, budget: 64, metric: accuracy}
+  qasper: {split: test, expected_count: 1451, budget: 32, metric: answer_only_f1}
+  2wiki: {split: frozen_test, expected_count: 200, budget: 32, metric: answer_only_f1}
+  hotpotqa: {split: test, expected_count: 200, budget: 32, metric: answer_only_f1}
+  musique: {split: test, expected_count: 200, budget: 32, metric: answer_only_f1}

@@ -1,0 +1,5 @@
+def render(text):
+    user = 'Answer the question with a short answer only. Do not explain or repeat the question.\n\nQuestion:\n' + question.strip()
+    if baseline_kind == 'text_comm':
+        user += '\n\nContext:\n' + text.strip()
+    return tokenizer.apply_chat_template([{'role': 'user', 'content': user}], tokenize=False, add_generation_prompt=True)

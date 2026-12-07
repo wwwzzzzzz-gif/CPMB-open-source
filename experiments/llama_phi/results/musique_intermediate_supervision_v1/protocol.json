@@ -1,0 +1,41 @@
+{
+  "created": "2026-11-20 09:18:42 CST",
+  "model_pair": "Llama3.1-8B -> Phi3.5-mini",
+  "initial_checkpoint": "/root/autodl-tmp/CPMB_phi/results/musique_length_matched_v1/formal/checkpoints/checkpoint_best.pt",
+  "arms": {
+    "continuation": {
+      "aux_weight": 0.0
+    },
+    "intermediate": {
+      "aux_weight": 0.5
+    }
+  },
+  "training": {
+    "epochs": 3,
+    "minibatches_per_epoch": 1600,
+    "batch_size": 1,
+    "gradient_accumulation": 8,
+    "expected_optimizer_updates": 600,
+    "seed": 42,
+    "lr": 2e-05,
+    "CE": 1,
+    "KD": 0.1,
+    "KD_temperature": 2,
+    "fresh_optimizer": true
+  },
+  "validation": 240,
+  "test": 200,
+  "packet": [
+    32,
+    256
+  ],
+  "upstream": "Original192/288 selection and same immutable selected input cache. No oracle evidence filtering or norm modification.",
+  "auxiliary": "Same original-question packet for every auxiliary step; supervise every nonfinal decomposition answer with mean per-step CE, EOS included. Resolve references using strictly earlier training step answers only. Exclude final decomposition step to avoid merely duplicating final-answer CE.",
+  "loss": "unchanged CE+0.1tokenKD +0.5*mean(nonfinal step CE); control auxiliary weight0",
+  "fairness": "Identical initial weights, seed, data order,4800 minibatches and600 optimizer updates. Auxiliary arm has extra decoder forwards and training labels, so compute/supervision volume are NOT matched. Backbones frozen, train existing encoder and bus only.",
+  "selection": "Max alias-aware F1 on240original-question validation examples among initial checkpoint and three epoch checkpoints. Ties retain initial/earlier. Preserve both arms and select method on validation before testing. No auxiliary decomposition text or answers during validation or test.",
+  "scope": "Exploratory single seed task-adapted MuSiQue on existing synthetic-long training/validation and known200LongBench test. Not Qasper-only transfer.",
+  "aux_train_rows": 2110,
+  "train_val_component_overlap": 0,
+  "source_gold_used": "Only official raw train.parquet labels for1600training rows; validation/test not included in auxiliary map."
+}

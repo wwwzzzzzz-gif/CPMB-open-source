@@ -1,0 +1,11 @@
+{
+  "stage": "smoke",
+  "final_step": 16,
+  "eos_supervised_rows": 16,
+  "best_checkpoint_step": 16,
+  "best_validation_f1": 0.0,
+  "test_count": 4,
+  "f1": 0.0,
+  "firstline_f1": 0.0,
+  "mean_words": 48.25
+}

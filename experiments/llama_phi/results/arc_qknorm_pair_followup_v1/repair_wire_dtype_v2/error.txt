@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/CPMB_phi/results/arc_qknorm_pair_followup_v1/controller.py", line 26, in <module>
+    status('full299_stage_diagnostics');run([py,'-Bu',r/'diagnostic/wrapper.py','diagnose'],r/'diagnostic/formal.log');diag=json.loads((r/'diagnostic/diagnostic_summary.json').read_text());assert diag['count']==299
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/CPMB_phi/results/arc_qknorm_pair_followup_v1/controller.py", line 11, in run
+    with log.open('xb') as f:subprocess.run(list(map(str,cmd)),cwd=b,env=dict(env,**(extraenv or {})),stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,check=True)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/root/autodl-tmp/CPMB_phi/venv/bin/python', '-Bu', '/root/autodl-tmp/CPMB_phi/results/arc_qknorm_pair_followup_v1/diagnostic/wrapper.py', 'diagnose']' returned non-zero exit status 1.

@@ -1,0 +1,61 @@
+{
+  "experiment": "qwen_llama_main_table_v01",
+  "models": {
+    "sender": "/root/autodl-tmp/models/Qwen2.5-7B-Instruct",
+    "receiver": "/root/autodl-tmp/models/Llama-3.1-8B-Instruct"
+  },
+  "completed_results": {
+    "openbookqa": {"no_comm": 0.806, "text_comm": 0.852, "cpmb": 0.866, "c2c": 0.8120},
+    "arc_c": {"no_comm": 0.8283, "text_comm": 0.8489, "cpmb": 0.8390, "c2c": 0.8189},
+    "mmlu_redux": {"no_comm": 0.6682, "text_comm": 0.6987, "cpmb": 0.6987, "c2c": 0.6645}
+  },
+  "datasets": {
+    "openbookqa": {
+      "task": "mcqa", "config": "additional", "metric": "accuracy",
+      "train": "artifacts/data/processed/openbookqa/additional/openbookqa_train.jsonl",
+      "validation": "artifacts/data/processed/openbookqa/additional/openbookqa_validation.jsonl",
+      "eval": "artifacts/data/processed/openbookqa/additional/openbookqa_test.jsonl"
+    },
+    "arc_c": {
+      "task": "mcqa", "config": "deepseek_fact_4choice", "metric": "accuracy",
+      "train": "artifacts/data/processed/arc_challenge/deepseek_fact_4choice/arc_challenge_train.jsonl",
+      "validation": "artifacts/data/processed/arc_challenge/deepseek_fact_4choice/arc_challenge_validation.jsonl",
+      "eval": "artifacts/data/processed/arc_challenge/deepseek_fact_4choice/arc_challenge_test.jsonl"
+    },
+    "mmlu_redux": {
+      "task": "mcqa", "config": "deepseek_fact", "metric": "accuracy",
+      "train": "artifacts/data/processed/mmlu_redux/deepseek_fact/mmlu_redux_train.jsonl",
+      "validation": "artifacts/data/processed/mmlu_redux/deepseek_fact/mmlu_redux_validation.jsonl",
+      "eval": "artifacts/data/processed/mmlu_redux/deepseek_fact/mmlu_redux_test.jsonl"
+    },
+    "hotpotqa_lb": {
+      "task": "longqa", "config": "longbench", "metric": "token_f1",
+      "train": "artifacts/data/processed/main_table_longqa/hotpotqa_train.jsonl",
+      "validation": "artifacts/data/processed/main_table_longqa/hotpotqa_validation.jsonl",
+      "eval": "artifacts/data/processed/main_table_longqa/longbench_hotpotqa_test.jsonl"
+    },
+    "musique_lb": {
+      "task": "longqa", "config": "longbench", "metric": "token_f1",
+      "train": "artifacts/data/processed/main_table_longqa/musique_train.jsonl",
+      "validation": "artifacts/data/processed/main_table_longqa/musique_validation.jsonl",
+      "eval": "artifacts/data/processed/main_table_longqa/longbench_musique_test.jsonl"
+    },
+    "qasper": {
+      "task": "longqa", "config": "official", "metric": "token_f1",
+      "train": "artifacts/data/processed/qasper/qasper_train.jsonl",
+      "validation": "artifacts/data/processed/qasper/qasper_validation.jsonl",
+      "eval": "artifacts/data/processed/qasper/qasper_test.jsonl"
+    },
+    "2wiki": {
+      "task": "longqa", "config": "official_dev_random1000_seed42", "metric": "token_f1",
+      "train": "artifacts/data/processed/main_table_longqa/2wiki_train.jsonl",
+      "validation": "artifacts/data/processed/main_table_longqa/2wiki_validation.jsonl",
+      "eval": "artifacts/data/processed/main_table_longqa/2wiki_dev_random1000_seed42.jsonl"
+    }
+  },
+  "cpmb": {
+    "sender_layers": "12,16,20,24", "receiver_layers": "10,18,26",
+    "packet_length_mcqa": 64, "packet_length_longqa": 32, "packet_dim": 256,
+    "sender_projection_rank": 64, "receiver_projection_rank": 64
+  }
+}

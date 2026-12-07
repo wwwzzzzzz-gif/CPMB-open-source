@@ -1,0 +1,24 @@
+{
+  "final_step": 3357,
+  "epochs": 3,
+  "best_step": 800,
+  "best_epoch": 1,
+  "best_validation_accuracy": 0.8729096989966555,
+  "test_results": {
+    "cpmb": {
+      "accuracy": 0.8686006825938567,
+      "correct": 1018,
+      "total": 1172
+    },
+    "no_comm": {
+      "accuracy": 0.8720136518771331,
+      "correct": 1022,
+      "total": 1172
+    },
+    "text_comm": {
+      "accuracy": 0.8916382252559727,
+      "correct": 1045,
+      "total": 1172
+    }
+  }
+}

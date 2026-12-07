@@ -1,0 +1,9 @@
+{
+  "stage": "smoke",
+  "train_count": 16,
+  "epochs": 1,
+  "final_step": 16,
+  "best_step": 16,
+  "best_validation_f1": 0.225,
+  "initialized_from": "/root/autodl-tmp/CPMB_phi/results/musique_mechanism_norm_evidence_v1/both_norm/initial_checkpoint.pt"
+}

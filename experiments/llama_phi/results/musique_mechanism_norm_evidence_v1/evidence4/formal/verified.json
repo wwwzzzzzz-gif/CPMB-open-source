@@ -1,0 +1,9 @@
+{
+  "stage": "formal",
+  "train_count": 1600,
+  "epochs": 3,
+  "final_step": 4800,
+  "best_step": 1600,
+  "best_validation_f1": 0.16188315157065156,
+  "initialized_from": "/root/autodl-tmp/CPMB_phi/results/musique_mechanism_norm_evidence_v1/evidence4/initial_checkpoint.pt"
+}

@@ -1,0 +1,26 @@
+{
+  "created": "2026-11-19 17:51:19 CST",
+  "new_arms": [
+    "reader_only",
+    "sender_reader",
+    "token_reader"
+  ],
+  "archived_controls": {
+    "baseline": "/root/autodl-tmp/CPMB_phi/results/arc_challenge_kd05_3epochs_v1",
+    "sender_only": "/root/autodl-tmp/CPMB_phi/results/arc_pool_contrast_factorial_v1/pool_only"
+  },
+  "epochs": 3,
+  "seed": 42,
+  "kd": 0.5,
+  "lr": 0.0001,
+  "train": 1119,
+  "validation": 299,
+  "test": 1172,
+  "teacher": "same cached token KD as original",
+  "new_loss_or_data": false,
+  "backbones": "frozen",
+  "packet": "64x256 BF16; token preserving variant reserves zero rows for padding, mask derived from payload",
+  "primary_design": "sender norm x reader norm, with extra token-preserving sender+normalized reader arm",
+  "selection": "full299 validation generation accuracy, before tests; both new QK-normalized arms and token-preserving arm tested as predeclared comparisons; no test-based retuning",
+  "limitations": "single seed exploratory architecture variants; original test historically known; no guaranteed improvement"
+}
